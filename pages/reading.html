@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十二 · 阅读</title>
+    <style id="theme-vars">
+/* ============================================================
+   十二 · 个人工作台 — Brand Design Tokens
+   Fresh leaf-green primary, restrained radius, clean sans-serif.
+   Light + Dark dual mode. Single brand hue only.
+   ============================================================ */
+
+/* ---------- Light Mode (default) ---------- */
+:root,
+.light {
+  /* Brand primary scale (leaf green) */
+  --twelve-primary-50: #ECFBF3;
+  --twelve-primary-100: #D2F5E0;
+  --twelve-primary-200: #A9EBC4;
+  --twelve-primary-300: #6FDAA0;
+  --twelve-primary-400: #38C57D;
+  --twelve-primary-500: #15A05C; /* primary */
+  --twelve-primary-600: #0E8A4E;
+  --twelve-primary-700: #0B6E3F;
+  --twelve-primary-800: #0A5733;
+  --twelve-primary-900: #08472B;
+
+  /* Neutral scale (warm gray-green) */
+  --twelve-neutral-0: #FFFFFF;
+  --twelve-neutral-50: #F7FAF8;
+  --twelve-neutral-100: #EFF4F1;
+  --twelve-neutral-200: #E0E8E3;
+  --twelve-neutral-300: #CAD6CF;
+  --twelve-neutral-400: #A3B4AA;
+  --twelve-neutral-500: #7A8C82;
+  --twelve-neutral-600: #5A6B61;
+  --twelve-neutral-700: #44524A;
+  --twelve-neutral-800: #2F3A34;
+  --twelve-neutral-900: #1E2622;
+
+  /* Semantic state colors */
+  --state-success: #15A05C;
+  --state-warning: #D98C00;
+  --state-error: #D63B3B;
+  --state-info: #2E86C1;
+
+  /* Surface semantics */
+  --twelve-background: var(--twelve-neutral-50);
+  --twelve-foreground: var(--twelve-neutral-900);
+  --twelve-card: #FFFFFF;
+  --twelve-card-foreground: var(--twelve-neutral-900);
+  --twelve-popover: #FFFFFF;
+  --twelve-popover-foreground: var(--twelve-neutral-900);
+  --twelve-primary: var(--twelve-primary-500);
+  --twelve-primary-foreground: #FFFFFF;
+  --twelve-muted: var(--twelve-neutral-100);
+  --twelve-muted-foreground: var(--twelve-neutral-500);
+  --twelve-border: var(--twelve-neutral-200);
+  --twelve-input: var(--twelve-neutral-200);
+  --twelve-ring: var(--twelve-primary-500);
+
+  /* Radius (restrained) */
+  --twelve-radius-small: 4px;
+  --twelve-radius-medium: 8px;
+  --twelve-radius-large: 12px;
+  --twelve-radius-full: 9999px;
+
+  /* Typography */
+  --twelve-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --twelve-font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+/* ---------- Dark Mode ---------- */
+.dark {
+  --twelve-primary-50: #0A2A1B;
+  --twelve-primary-100: #0E3A26;
+  --twelve-primary-200: #155034;
+  --twelve-primary-300: #1E6B46;
+  --twelve-primary-400: #2A8A5C;
+  --twelve-primary-500: #38C57D;
+  --twelve-primary-600: #4FD592;
+  --twelve-primary-700: #6FE0A8;
+  --twelve-primary-800: #95E9C0;
+  --twelve-primary-900: #C0F2DA;
+
+  --twelve-neutral-0: #0E1311;
+  --twelve-neutral-50: #161D1A;
+  --twelve-neutral-100: #1E2723;
+  --twelve-neutral-200: #2A3631;
+  --twelve-neutral-300: #3C4A43;
+  --twelve-neutral-400: #5A6B61;
+  --twelve-neutral-500: #7A8C82;
+  --twelve-neutral-600: #A3B4AA;
+  --twelve-neutral-700: #CAD6CF;
+  --twelve-neutral-800: #E0E8E3;
+  --twelve-neutral-900: #F7FAF8;
+
+  --state-success: #38C57D;
+  --state-warning: #E8A830;
+  --state-error: #EC5B5B;
+  --state-info: #4FA3D8;
+
+  --twelve-background: var(--twelve-neutral-50);
+  --twelve-foreground: var(--twelve-neutral-900);
+  --twelve-card: var(--twelve-neutral-100);
+  --twelve-card-foreground: var(--twelve-neutral-900);
+  --twelve-popover: var(--twelve-neutral-100);
+  --twelve-popover-foreground: var(--twelve-neutral-900);
+  --twelve-primary: var(--twelve-primary-500);
+  --twelve-primary-foreground: #0E1311;
+  --twelve-muted: var(--twelve-neutral-200);
+  --twelve-muted-foreground: var(--twelve-neutral-500);
+  --twelve-border: var(--twelve-neutral-200);
+  --twelve-input: var(--twelve-neutral-200);
+  --twelve-ring: var(--twelve-primary-500);
+}
+
+/* ---------- Base typography ---------- */
+body {
+  font-family: var(--twelve-font-sans);
+  background-color: var(--twelve-background);
+  color: var(--twelve-foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.twelve-display {
+  font-family: var(--twelve-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.twelve-body {
+  font-family: var(--twelve-font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--twelve-background);
+    --color-foreground: var(--twelve-foreground);
+    --color-card: var(--twelve-card);
+    --color-card-foreground: var(--twelve-card-foreground);
+    --color-popover: var(--twelve-popover);
+    --color-popover-foreground: var(--twelve-popover-foreground);
+    --color-primary: var(--twelve-primary);
+    --color-primary-foreground: var(--twelve-primary-foreground);
+    --color-muted: var(--twelve-muted);
+    --color-muted-foreground: var(--twelve-muted-foreground);
+    --color-border: var(--twelve-border);
+    --color-input: var(--twelve-input);
+    --color-ring: var(--twelve-ring);
+    --radius-sm: var(--twelve-radius-small);
+    --radius-md: var(--twelve-radius-medium);
+    --radius-lg: var(--twelve-radius-large);
+  }
+  @layer base {
+    body { background: var(--twelve-background); color: var(--twelve-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--twelve-background); }
+      .text-background { color: var(--twelve-background); }
+      .border-background { border-color: var(--twelve-background); }
+      .ring-background { --tw-ring-color: var(--twelve-background); }
+      .bg-foreground { background-color: var(--twelve-foreground); }
+      .text-foreground { color: var(--twelve-foreground); }
+      .border-foreground { border-color: var(--twelve-foreground); }
+      .ring-foreground { --tw-ring-color: var(--twelve-foreground); }
+      .bg-card { background-color: var(--twelve-card); }
+      .text-card { color: var(--twelve-card); }
+      .border-card { border-color: var(--twelve-card); }
+      .ring-card { --tw-ring-color: var(--twelve-card); }
+      .bg-card-foreground { background-color: var(--twelve-card-foreground); }
+      .text-card-foreground { color: var(--twelve-card-foreground); }
+      .border-card-foreground { border-color: var(--twelve-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--twelve-card-foreground); }
+      .bg-popover { background-color: var(--twelve-popover); }
+      .text-popover { color: var(--twelve-popover); }
+      .border-popover { border-color: var(--twelve-popover); }
+      .ring-popover { --tw-ring-color: var(--twelve-popover); }
+      .bg-popover-foreground { background-color: var(--twelve-popover-foreground); }
+      .text-popover-foreground { color: var(--twelve-popover-foreground); }
+      .border-popover-foreground { border-color: var(--twelve-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--twelve-popover-foreground); }
+      .bg-primary { background-color: var(--twelve-primary); }
+      .text-primary { color: var(--twelve-primary); }
+      .border-primary { border-color: var(--twelve-primary); }
+      .ring-primary { --tw-ring-color: var(--twelve-primary); }
+      .bg-primary-foreground { background-color: var(--twelve-primary-foreground); }
+      .text-primary-foreground { color: var(--twelve-primary-foreground); }
+      .border-primary-foreground { border-color: var(--twelve-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--twelve-primary-foreground); }
+      .bg-muted { background-color: var(--twelve-muted); }
+      .text-muted { color: var(--twelve-muted); }
+      .border-muted { border-color: var(--twelve-muted); }
+      .ring-muted { --tw-ring-color: var(--twelve-muted); }
+      .bg-muted-foreground { background-color: var(--twelve-muted-foreground); }
+      .text-muted-foreground { color: var(--twelve-muted-foreground); }
+      .border-muted-foreground { border-color: var(--twelve-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--twelve-muted-foreground); }
+      .bg-border { background-color: var(--twelve-border); }
+      .text-border { color: var(--twelve-border); }
+      .border-border { border-color: var(--twelve-border); }
+      .ring-border { --tw-ring-color: var(--twelve-border); }
+      .bg-input { background-color: var(--twelve-input); }
+      .text-input { color: var(--twelve-input); }
+      .border-input { border-color: var(--twelve-input); }
+      .ring-input { --tw-ring-color: var(--twelve-input); }
+      .bg-ring { background-color: var(--twelve-ring); }
+      .text-ring { color: var(--twelve-ring); }
+      .border-ring { border-color: var(--twelve-ring); }
+      .ring-ring { --tw-ring-color: var(--twelve-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+
+<!-- ============ LIST VIEW ============ -->
+<div id="list-view">
+
+  <!-- Top bar -->
+  <header class="top-bar">
+    <div class="top-title">每日阅读</div>
+    <button class="icon-btn" data-dom-id="btn-add-reading" aria-label="添加书籍" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </header>
+
+  <!-- Segmented tabs -->
+  <div class="segmented">
+    <button class="seg-tab active" data-tab="law">法律法规</button>
+    <button class="seg-tab" data-tab="quotes">每日金句</button>
+  </div>
+
+  <!-- 法律法规视图 -->
+  <div id="law-view" class="tab-view">
+    <div class="law-search-box">
+      <input class="law-search-input" id="law-search-input" placeholder="搜索党纪法规，如：纪律处分、廉洁..." />
+      <button class="law-search-btn" id="law-search-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        搜索
+      </button>
+    </div>
+    <div class="law-search-hint" id="law-search-hint">
+      <span>输入关键词检索党纪法规文件</span>
+      <span class="law-source-tag" id="law-source-tag" data-source="ccdi">来源：中央纪委国家监委</span>
+    </div>
+    <div class="law-search-history" id="law-search-history" style="display:none">
+      <div class="history-label">搜索历史</div>
+      <div class="history-tags" id="history-tags"></div>
+    </div>
+    <div class="law-results" id="law-results"></div>
+  </div>
+
+  <!-- 每日金句视图 -->
+  <div id="quotes-view" class="tab-view" style="display:none">
+    <div class="quotes-header">
+      <span class="quotes-header-title">今日金句</span>
+      <button class="quotes-refresh-btn" id="quotes-refresh-btn" title="刷新金句">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span>刷新</span>
+      </button>
+    </div>
+    <div class="reading-list" id="reading-list"></div>
+
+    <!-- Empty state template -->
+    <template id="empty-tpl">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <div>暂无金句</div>
+        <div style="font-size:12.5px;margin-top:6px;opacity:0.8;">运行 fetch-sources 获取学习强国金句</div>
+      </div>
+    </template>
+  </div>
+
+</div>
+
+<!-- ============ ADD BOOK MODAL ============ -->
+<div class="modal" id="modal-add-reading" data-dom-id="modal-add-reading">
+  <div class="modal-backdrop" data-dom-id="modal-backdrop-reading"></div>
+  <div class="modal-sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">添加书籍</h3>
+
+    <div class="field-label">标题</div>
+    <input class="input" id="add-title" placeholder="如《活着》" />
+
+    <div class="field-label">作者</div>
+    <input class="input" id="add-author" placeholder="作者姓名" />
+
+    <div class="field-label">总页数</div>
+    <input class="input" id="add-total" type="number" min="0" placeholder="如 191" value="0" />
+
+    <div class="field-label">
+      正文内容 / 摘录
+      <label class="file-upload-btn" id="file-upload-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        导入TXT文件
+        <input type="file" id="file-input" accept=".txt,text/plain" style="display:none" />
+      </label>
+    </div>
+    <textarea class="textarea" id="add-content" placeholder="粘贴或输入书籍正文，段落之间空一行。也可点击右上角"导入TXT文件"上传整本小说。"></textarea>
+    <div class="content-stats" id="content-stats" style="display:none"></div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" data-dom-id="btn-cancel-reading">取消</button>
+      <button class="btn btn-primary" data-dom-id="btn-save-reading">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ READER VIEW (overlay) ============ -->
+<div class="reader-view" id="reader-view">
+  <header class="reader-header">
+    <button class="reader-back" data-dom-id="reader-back" aria-label="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+    </button>
+    <div class="reader-title-wrap">
+      <div class="reader-title" id="reader-title"></div>
+      <div class="reader-source" id="reader-source"></div>
+    </div>
+  </header>
+  <!-- 文件内关键词搜索栏（仅法律法规模式显示） -->
+  <div class="keyword-search-bar" id="keyword-search-bar" style="display:none">
+    <input class="keyword-input" id="keyword-input" placeholder="在文件内搜索关键词定位..." />
+    <button class="keyword-nav-btn" id="kw-prev" aria-label="上一个">↑</button>
+    <span class="match-count" id="match-count">0/0</span>
+    <button class="keyword-nav-btn" id="kw-next" aria-label="下一个">↓</button>
+  </div>
+  <div class="reader-body" id="reader-body"></div>
+</div>
+
+<!-- ============ HIGHLIGHT TOOLBAR ============ -->
+<div class="highlight-toolbar" id="highlight-toolbar" data-dom-id="toolbar-excerpt">
+  <button class="excerpt-btn" id="excerpt-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+    摘抄
+  </button>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav data-mobile-nav="global" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md h-[60px] bg-[var(--twelve-card,#FFFFFF)] border-t border-[var(--twelve-border,#E0E8E3)] z-50">
+  <div class="w-full max-w-md mx-auto grid grid-cols-5 h-full">
+    <a data-nav-key="home" data-dom-id="nav-home" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/workbench.html">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span class="text-[11px] leading-none whitespace-nowrap truncate">工作台</span>
+    </a>
+    <a data-nav-key="readaloud" data-dom-id="nav-readaloud" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/readaloud.html">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      <span class="text-[11px] leading-none whitespace-nowrap truncate">跟读</span>
+    </a>
+    <a data-nav-key="reading" data-dom-id="nav-reading" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-primary-500,#15A05C)] font-semibold no-underline" data-active href="../pages/reading.html">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+      <span class="text-[11px] leading-none whitespace-nowrap truncate">阅读</span>
+    </a>
+    <a data-nav-key="excerpt" data-dom-id="nav-excerpt" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/excerpt.html">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+      <span class="text-[11px] leading-none whitespace-nowrap truncate">摘抄</span>
+    </a>
+    <a data-nav-key="news" data-dom-id="nav-news" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/news.html">
+      <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+      <span class="text-[11px] leading-none whitespace-nowrap truncate">动态</span>
+    </a>
+  </div>
+</nav>
+
+<script src="../assets/store.js?v=15"></script>
+<script src="../assets/checkin-tracker.js" data-checkin-module="quotes"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- DOM refs ---------- */
+  var listView = document.getElementById("list-view");
+  var listEl = document.getElementById("reading-list");
+  var emptyTpl = document.getElementById("empty-tpl");
+  var modal = document.getElementById("modal-add-reading");
+  var readerView = document.getElementById("reader-view");
+  var readerTitle = document.getElementById("reader-title");
+  var readerSource = document.getElementById("reader-source");
+  var readerBody = document.getElementById("reader-body");
+  var toolbar = document.getElementById("highlight-toolbar");
+  var excerptBtn = document.getElementById("excerpt-btn");
+  var toastEl = document.getElementById("toast");
+
+  /* ---------- State ---------- */
+  var currentReading = null;     // currently open reading object
+  var currentReadingType = "book"; // "book" | "quote"
+  var selectedSpan = null;       // tap-selected .highlightable span
+  var toolbarMode = "selection"; // "selection" | "tap"
+
+  /* ---------- Icons ---------- */
+  var BOOK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>';
+
+  var QUOTE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>';
+
+  /* ---------- Render list ---------- */
+  function renderList() {
+    var data = TwelveStore.load();
+    var items = (data.quotes || []);
+
+    listEl.innerHTML = "";
+    if (!items.length) {
+      listEl.appendChild(emptyTpl.content.cloneNode(true));
+      return;
+    }
+
+    items.forEach(function (q) {
+      var card = document.createElement("div");
+      card.className = "reading-card quote-card";
+      card.setAttribute("data-id", q.title);
+
+      var sourceChip = '<span style="display:inline-block;font-size:11px;padding:2px 8px;border-radius:9999px;background:var(--twelve-primary-50,#ECFBF3);color:var(--twelve-primary-700,#0B6E3F);margin-right:6px;">学习强国</span>';
+
+      var preview = q.content.length > 80 ? q.content.substring(0, 80) + '…' : q.content;
+
+      card.innerHTML =
+        '<div class="card-icon">' + QUOTE_ICON + '</div>' +
+        '<div class="card-body">' +
+          '<div class="card-title">' + sourceChip + escapeHtml(q.title) + '</div>' +
+          '<div class="card-meta quote-preview">' + escapeHtml(preview) + '</div>' +
+        '</div>';
+
+      card.addEventListener("click", function () { openQuoteReader(q); });
+      listEl.appendChild(card);
+    });
+  }
+
+  /* ---------- Quotes refresh button ---------- */
+  var quotesRefreshBtn = document.getElementById("quotes-refresh-btn");
+  quotesRefreshBtn.addEventListener("click", function() {
+    if (quotesRefreshBtn.classList.contains("refreshing")) return;
+    quotesRefreshBtn.classList.add("refreshing");
+    TwelveStore.fetchFromBackend().then(function() {
+      renderList();
+      quotesRefreshBtn.classList.remove("refreshing");
+    }).catch(function() {
+      renderList();
+      quotesRefreshBtn.classList.remove("refreshing");
+    });
+  });
+
+  /* ---------- Add modal ---------- */
+  document.querySelector('[data-dom-id="btn-add-reading"]').addEventListener("click", openAddModal);
+  document.querySelector('[data-dom-id="btn-cancel-reading"]').addEventListener("click", closeAddModal);
+  document.querySelector('[data-dom-id="modal-backdrop-reading"]').addEventListener("click", closeAddModal);
+  document.querySelector('[data-dom-id="btn-save-reading"]').addEventListener("click", saveNewReading);
+
+  function openAddModal() {
+    modal.classList.add("open");
+    document.getElementById("add-title").value = "";
+    document.getElementById("add-author").value = "";
+    document.getElementById("add-total").value = "0";
+    document.getElementById("add-content").value = "";
+    document.getElementById("content-stats").style.display = "none";
+  }
+  function closeAddModal() { modal.classList.remove("open"); }
+
+  /* ---------- File import (TXT) ---------- */
+  var fileInput = document.getElementById("file-input");
+  var contentStats = document.getElementById("content-stats");
+  var addContentEl = document.getElementById("add-content");
+
+  fileInput.addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var text = ev.target.result;
+      // 标准化换行符：将 \r\n 和 \r 统一为 \n
+      text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      addContentEl.value = text.trim();
+      updateContentStats(text.trim());
+      // 如果标题为空，尝试用文件名作为标题
+      var titleInput = document.getElementById("add-title");
+      if (!titleInput.value.trim()) {
+        var fname = file.name.replace(/\.txt$/i, "");
+        titleInput.value = fname;
+      }
+      showToast("已导入 " + file.name + "（" + text.length + " 字）");
+    };
+    reader.onerror = function () { showToast("文件读取失败"); };
+    reader.readAsText(file, "UTF-8");
+    // 重置 input 以便重复选择同一文件
+    fileInput.value = "";
+  });
+
+  // 输入时实时统计字数和段数
+  addContentEl.addEventListener("input", function () {
+    updateContentStats(addContentEl.value);
+  });
+
+  function updateContentStats(text) {
+    var len = text.length;
+    var paras = text.split(/\n{1,}/).filter(function (p) { return p.trim().length > 0; }).length;
+    if (len > 0) {
+      contentStats.style.display = "block";
+      contentStats.textContent = "共 " + len + " 字，" + paras + " 段";
+    } else {
+      contentStats.style.display = "none";
+    }
+  }
+
+  function saveNewReading() {
+    var title = document.getElementById("add-title").value.trim();
+    var author = document.getElementById("add-author").value.trim();
+    var total = parseInt(document.getElementById("add-total").value, 10) || 0;
+    var content = document.getElementById("add-content").value.trim();
+    // 标准化换行符
+    content = content.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+
+    if (!title) { showToast("请填写标题"); return; }
+    if (!content) { showToast("请填写正文内容"); return; }
+
+    var newItem = {
+      id: TwelveStore.uid("r"),
+      type: "book",
+      title: title,
+      author: author,
+      cover: "",
+      sourceType: "weread",
+      sourceLabel: "微信读书",
+      progress: 0,
+      total: total,
+      content: content,
+      addedAt: Date.now()
+    };
+
+    TwelveStore.autosave(function (data) {
+      data.readings = data.readings || [];
+      data.readings.unshift(newItem);
+    });
+
+    closeAddModal();
+    renderList();
+    showToast("已添加");
+  }
+
+  /* ---------- Reader view ---------- */
+  function openReader(id) {
+    var data = TwelveStore.load();
+    var reading = (data.readings || []).filter(function (r) { return r.id === id; })[0];
+    if (!reading) return;
+
+    currentReading = reading;
+    currentReadingType = "book";
+    var srcLabel = reading.sourceLabel || '微信读书';
+    readerTitle.textContent = srcLabel + ' ' + reading.title;
+    readerSource.textContent = reading.author || "";
+
+    renderReaderBody(reading);
+    readerView.classList.add("open");
+    readerView.scrollTop = 0;
+    hideToolbar();
+  }
+
+  function openQuoteReader(q) {
+    currentReading = q;
+    currentReadingType = "quote";
+    readerTitle.textContent = q.title;
+    readerSource.textContent = "学习强国 · 每日金句";
+
+    renderQuoteBody(q);
+    readerView.classList.add("open");
+    readerView.scrollTop = 0;
+    hideToolbar();
+  }
+
+  function renderQuoteBody(q) {
+    readerBody.innerHTML = "";
+    var raw = (q.content || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var paragraphs = raw.split(/\n{1,}/).filter(function (p) {
+      return p.trim().length > 0;
+    }).map(function (p) { return p.trim(); });
+    if (!paragraphs.length) paragraphs = ["（暂无内容）"];
+
+    var data = TwelveStore.load();
+    var existingQuotes = (data.excerpts || [])
+      .filter(function (e) { return e.source === q.title; })
+      .map(function (e) { return e.quote; });
+
+    paragraphs.forEach(function (text) {
+      var p = document.createElement("p");
+      var span = document.createElement("span");
+      span.className = "highlightable";
+      span.textContent = text;
+      if (existingQuotes.indexOf(text.trim()) !== -1) {
+        span.classList.add("highlighted");
+      }
+      span.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var sel = window.getSelection ? window.getSelection() : null;
+        if (sel && sel.toString().trim().length > 0) { return; }
+        selectSpan(span);
+      });
+      p.appendChild(span);
+      readerBody.appendChild(p);
+    });
+  }
+
+  function closeReader() {
+    readerView.classList.remove("open");
+    currentReading = null;
+    currentReadingType = "book";
+    selectedSpan = null;
+    isRegulationMode = false;
+    keywordSearchBar.style.display = "none";
+    keywordInput.value = "";
+    currentMatches = [];
+    currentMatchIdx = -1;
+    hideToolbar();
+    if (window.getSelection) { window.getSelection().removeAllRanges(); }
+  }
+
+  document.querySelector('[data-dom-id="reader-back"]').addEventListener("click", closeReader);
+
+  function renderReaderBody(reading) {
+    readerBody.innerHTML = "";
+    var raw = (reading.content || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var paragraphs = raw.split(/\n{1,}/).filter(function (p) {
+      return p.trim().length > 0;
+    }).map(function (p) { return p.trim(); });
+    if (!paragraphs.length) paragraphs = ["（暂无正文）"];
+
+    // pre-fetch existing excerpts for this source to pre-highlight
+    var data = TwelveStore.load();
+    var existingQuotes = (data.excerpts || [])
+      .filter(function (e) { return e.source === reading.title; })
+      .map(function (e) { return e.quote; });
+
+    paragraphs.forEach(function (text) {
+      var p = document.createElement("p");
+      var span = document.createElement("span");
+      span.className = "highlightable";
+      span.textContent = text;
+      // pre-highlight if exact match
+      if (existingQuotes.indexOf(text.trim()) !== -1) {
+        span.classList.add("highlighted");
+      }
+      // tap to select
+      span.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        // ignore clicks if user is doing a native text selection drag
+        var sel = window.getSelection ? window.getSelection() : null;
+        if (sel && sel.toString().trim().length > 0) { return; }
+        selectSpan(span);
+      });
+      p.appendChild(span);
+      readerBody.appendChild(p);
+    });
+  }
+
+  /* ---------- Tap-to-select a span ---------- */
+  function selectSpan(span) {
+    if (selectedSpan && selectedSpan !== span) {
+      selectedSpan.classList.remove("selected");
+    }
+    selectedSpan = span;
+    span.classList.add("selected");
+    toolbarMode = "tap";
+    positionToolbarNearElement(span);
+    showToolbar();
+  }
+
+  /* ---------- Native text selection ---------- */
+  function handleSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.toString().trim().length === 0) { return; }
+    // confirm selection is inside reader body
+    var node = sel.anchorNode;
+    if (!node) return;
+    var inside = readerBody.contains(node);
+    if (!inside) return;
+    toolbarMode = "selection";
+    positionToolbarNearSelection(sel);
+    showToolbar();
+  }
+
+  readerBody.addEventListener("mouseup", handleSelection);
+  readerBody.addEventListener("touchend", function () {
+    setTimeout(handleSelection, 50);
+  });
+  // hide toolbar when tapping empty area in reader
+  readerBody.addEventListener("click", function (ev) {
+    if (ev.target === readerBody) {
+      clearSpanSelection();
+      hideToolbar();
+    }
+  });
+
+  function clearSpanSelection() {
+    if (selectedSpan) {
+      selectedSpan.classList.remove("selected");
+      selectedSpan = null;
+    }
+    var sel = window.getSelection();
+    if (sel) sel.removeAllRanges();
+  }
+
+  /* ---------- Toolbar positioning ---------- */
+  function showToolbar() { toolbar.classList.add("visible"); }
+  function hideToolbar() { toolbar.classList.remove("visible"); }
+
+  function positionToolbarNearElement(el) {
+    var rect = el.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top;
+    clampToolbar(x, y);
+  }
+  function positionToolbarNearSelection(sel) {
+    var range = sel.getRangeAt(0);
+    var rect = range.getBoundingClientRect();
+    if (!rect || (rect.top === 0 && rect.left === 0 && rect.width === 0)) {
+      // fallback to anchor node
+      var node = sel.anchorNode;
+      if (node && node.parentElement) {
+        rect = node.parentElement.getBoundingClientRect();
+      }
+    }
+    var x = rect.left + rect.width / 2;
+    var y = rect.top;
+    clampToolbar(x, y);
+  }
+  function clampToolbar(x, y) {
+    var tw = toolbar.offsetWidth || 110;
+    var half = tw / 2;
+    var maxX = window.innerWidth - half - 8;
+    var minX = half + 8;
+    if (x > maxX) x = maxX;
+    if (x < minX) x = minX;
+    if (y < 40) y = rect_top_fallback(y);
+    toolbar.style.left = x + "px";
+    toolbar.style.top = Math.max(48, y) + "px";
+  }
+  function rect_top_fallback(y) { return Math.max(60, y + 40); }
+
+  /* ---------- Excerpt save ---------- */
+  excerptBtn.addEventListener("click", function () {
+    if (!currentReading) return;
+    var text = "";
+    if (toolbarMode === "tap" && selectedSpan) {
+      text = selectedSpan.textContent.trim();
+    } else {
+      var sel = window.getSelection();
+      text = sel ? sel.toString().trim() : "";
+    }
+
+    if (!text) { showToast("未选中文字"); return; }
+
+    var board = "book";
+    var newExcerpt = {
+      id: TwelveStore.uid("e"),
+      board: board,
+      source: currentReading.title,
+      quote: text,
+      date: Date.now()
+    };
+
+    TwelveStore.autosave(function (data) {
+      data.excerpts = data.excerpts || [];
+      data.excerpts.unshift(newExcerpt);
+    });
+
+    // visually highlight: if tap mode, highlight the selected span; if selection mode,
+    // try to find a containing .highlightable span; otherwise wrap inline.
+    if (toolbarMode === "tap" && selectedSpan) {
+      selectedSpan.classList.add("highlighted");
+      selectedSpan.classList.remove("selected");
+      selectedSpan = null;
+    } else {
+      var sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        try {
+          var range = sel.getRangeAt(0);
+          var span = document.createElement("mark");
+          span.className = "highlighted";
+          try {
+            range.surroundContents(span);
+          } catch (e) {
+            // surroundContents fails across element boundaries — fall back to extracting text
+            var node = sel.anchorNode;
+            if (node && node.parentElement && node.parentElement.classList.contains("highlightable")) {
+              node.parentElement.classList.add("highlighted");
+            }
+          }
+        } catch (e) {}
+      }
+      if (window.getSelection) window.getSelection().removeAllRanges();
+    }
+
+    hideToolbar();
+    showToast("已收录到摘抄");
+  });
+
+  /* ---------- Toast ---------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 1800);
+  }
+
+  /* ---------- Helpers ---------- */
+  function escapeHtml(s) {
+    if (s == null) return "";
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ---------- Global data change ---------- */
+  window.addEventListener("twelve:data-change", function () {
+    // do not disrupt an open reader; only refresh list
+    if (!readerView.classList.contains("open")) {
+      renderList();
+    }
+  });
+
+  /* ---------- ESC to close ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (readerView.classList.contains("open")) { closeReader(); }
+      else if (modal.classList.contains("open")) { closeAddModal(); }
+    }
+  });
+
+  /* ---------- Tab switching ---------- */
+  var currentTab = "law";
+  var segTabs = document.querySelectorAll(".seg-tab");
+  var lawView = document.getElementById("law-view");
+  var quotesView = document.getElementById("quotes-view");
+  var addBtn = document.querySelector('[data-dom-id="btn-add-reading"]');
+  
+  segTabs.forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      var tabName = tab.getAttribute("data-tab");
+      if (tabName === currentTab) return;
+      currentTab = tabName;
+      segTabs.forEach(function(t) { t.classList.toggle("active", t === tab); });
+      if (tabName === "law") {
+        lawView.style.display = "block";
+        quotesView.style.display = "none";
+        addBtn.style.display = "none";
+      } else {
+        lawView.style.display = "none";
+        quotesView.style.display = "block";
+        addBtn.style.display = "none";
+        renderList();
+      }
+    });
+  });
+
+  /* ---------- Law search ---------- */
+  var lawSearchInput = document.getElementById("law-search-input");
+  var lawSearchBtn = document.getElementById("law-search-btn");
+  var lawResults = document.getElementById("law-results");
+  var lawSearchHint = document.getElementById("law-search-hint");
+  var lawSearchHistory = document.getElementById("law-search-history");
+  var historyTags = document.getElementById("history-tags");
+  var LAW_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>';
+  
+  /* 搜索历史管理（localStorage） */
+  var SEARCH_HISTORY_KEY = "twelve_law_search_history";
+  function getSearchHistory() {
+    try {
+      return JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || "[]");
+    } catch(e) { return []; }
+  }
+  function saveSearchHistory(list) {
+    try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(list)); } catch(e) {}
+  }
+  function addSearchHistory(keyword) {
+    var list = getSearchHistory();
+    list = list.filter(function(k) { return k !== keyword; });
+    list.unshift(keyword);
+    if (list.length > 8) list = list.slice(0, 8);
+    saveSearchHistory(list);
+    renderSearchHistory();
+  }
+  function renderSearchHistory() {
+    var list = getSearchHistory();
+    if (!list.length) {
+      lawSearchHistory.style.display = "none";
+      return;
+    }
+    lawSearchHistory.style.display = "block";
+    historyTags.innerHTML = "";
+    list.forEach(function(kw) {
+      var tag = document.createElement("span");
+      tag.className = "history-tag";
+      tag.textContent = kw;
+      tag.addEventListener("click", function() {
+        lawSearchInput.value = kw;
+        searchLawRegulations(kw);
+      });
+      historyTags.appendChild(tag);
+    });
+  }
+  
+  function searchLawRegulations(keyword) {
+    lawResults.innerHTML = '<div class="law-loading">正在检索党纪法规库...</div>';
+    lawSearchHint.style.display = "none";
+    lawSearchHistory.style.display = "none";
+
+    var url = "/api/regulations/search?keyword=" + encodeURIComponent(keyword);
+    fetch(url)
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        var results = (resp.data && resp.data.results) || [];
+        if (results.length === 0) {
+          results = localSearchRegulations(keyword);
+        } else {
+          // 标注后端来源
+          results.forEach(function(r) { r.source = "来源：中央纪委国家监委网站"; });
+        }
+        renderLawResults(results, keyword);
+        addSearchHistory(keyword);
+      })
+      .catch(function() {
+        // 后端不可用，使用本地模拟数据
+        var results = localSearchRegulations(keyword);
+        renderLawResults(results, keyword);
+        addSearchHistory(keyword);
+      });
+  }
+
+  /* 本地模拟党纪法规库（后端不可用时的回退，含简要释义） */
+  var SIMULATED_REGULATIONS = [
+    { id: "local-001", title: "中国共产党纪律处分条例", category: "党纪法规", content: "为维护党的章程和其他党内法规，严肃党的纪律，纯洁党的组织，保障党员民主权利，教育党员遵纪守法，维护党的团结统一，保证党的路线、方针、政策、决议和国家法律法规的贯彻执行，根据《中国共产党章程》，制定本条例。\n\n党的纪律处分工作应当坚持以下原则：\n\n一、坚持党要管党、全面从严治党。加强对党的各级组织和全体党员的教育、管理和监督，把纪律挺在前面，注重抓早抓小、防微杜渐。\n\n二、党纪面前一律平等。对违犯党纪的党组织和党员必须严肃、公正执行纪律，党内不允许有任何不受纪律约束的党组织和党员。\n\n三、实事求是。对党组织和党员违犯党纪的行为，应当以事实为依据，以党章、其他党内法规和国家法律法规为准绳，准确认定违纪性质，区别不同情况，恰当予以处理。\n\n四、民主集中制。实施党纪处分，应当按照规定程序经党组织集体讨论决定，不允许任何个人或者少数人擅自决定和批准。\n\n五、惩前毖后、治病救人。处理违犯党纪的党组织和党员，应当实行惩戒与教育相结合，做到宽严相济。" },
+    { id: "local-002", title: "中国共产党廉洁自律准则", category: "党纪法规", content: "中国共产党全体党员和各级党员领导干部必须坚定共产主义理想和中国特色社会主义信念，必须坚持全心全意为人民服务根本宗旨，必须继承发扬党的优良传统和作风，必须自觉培养高尚道德情操，努力弘扬中华民族传统美德，廉洁自律，接受监督，永葆党的先进性和纯洁性。\n\n党员廉洁自律规范：\n\n第一条 坚持公私分明，先公后私，克己奉公。\n第二条 坚持崇廉拒腐，清白做人，干净做事。\n第三条 坚持尚俭戒奢，艰苦朴素，勤俭节约。\n第四条 坚持吃苦在前，享受在后，甘于奉献。\n\n党员领导干部廉洁自律规范：\n\n第五条 廉洁从政，自觉保持人民公仆本色。\n第六条 廉洁用权，自觉维护人民根本利益。\n第七条 廉洁修身，自觉提升思想道德境界。\n第八条 廉洁齐家，自觉带头树立良好家风。" },
+    { id: "local-003", title: "中国共产党问责条例", category: "党纪法规", content: "为了坚持党的领导，加强党的建设，全面从严治党，保证党的路线方针政策和党中央重大决策部署贯彻落实，规范和强化党的问责工作，根据《中国共产党章程》，制定本条例。\n\n党的问责工作应当坚持以下原则：\n\n一、依规依纪、实事求是；\n二、失责必问、问责必严；\n三、权责一致、错责相当；\n四、严管和厚爱结合、激励和约束并重；\n五、惩前毖后、治病救人；\n六、集体决定、分清责任。\n\n党组织、党的领导干部违反党章和其他党内法规，不履行或者不正确履行职责，有下列情形之一，应当予以问责：\n\n（一）党的领导弱化；\n（二）党的政治建设抓得不实；\n（三）党的思想建设缺失；\n（四）党的组织建设薄弱；\n（五）党的作风建设松懈；\n（六）党的纪律建设抓得不严。" },
+    { id: "local-004", title: "中国共产党党内监督条例", category: "党纪法规", content: "为坚持党的领导，加强党的建设，全面从严治党，强化党内监督，保持党的先进性和纯洁性，根据《中国共产党章程》，制定本条例。\n\n党内监督以马克思列宁主义、毛泽东思想、邓小平理论、\u201c三个代表\u201d重要思想、科学发展观为指导，深入贯彻习近平总书记系列重要讲话精神，围绕统筹推进\u201c五位一体\u201d总体布局和协调推进\u201c四个全面\u201d战略布局，尊崇党章，依规治党，坚持党内监督和人民群众监督相结合，增强党在长期执政条件下自我净化、自我完善、自我革新、自我提高能力，确保党始终成为中国特色社会主义事业的坚强领导核心。\n\n党内监督没有禁区、没有例外。信任不能代替监督。各级党组织应当把信任激励同严格监督结合起来，促使党的领导干部做到有权必有责、有责要担当，用权受监督、失责必追究。" },
+    { id: "local-005", title: "中国共产党巡视工作条例", category: "党纪法规", content: "为落实全面从严治党要求，严肃党内政治生活，净化党内政治生态，加强党内监督，规范巡视工作，根据《中国共产党章程》，制定本条例。\n\n巡视工作坚持中央统一领导、分级负责；坚持实事求是、依法依规；坚持群众路线、发扬民主。\n\n巡视组对巡视对象执行《中国共产党章程》和其他党内法规，遵守党的纪律，落实全面从严治党主体责任和监督责任等情况进行监督，着力发现党的领导弱化、党的建设缺失、全面从严治党不力，党的观念淡漠、组织涣散、纪律松弛，管党治党宽松软问题。\n\n巡视工作应当紧盯重点人、重点事、重点问题，突出关键少数，查找政治偏差，督促各级党组织强化管党治党政治责任。" },
+    { id: "local-006", title: "关于新形势下党内政治生活的若干准则", category: "党纪法规", content: "办好中国的事情，关键在党，关键在党要管党、从严治党。党要管党必须从党内政治生活管起，从严治党必须从党内政治生活严起。\n\n新形势下加强和规范党内政治生活，必须以党章为根本遵循，坚持党的政治路线、思想路线、组织路线、群众路线，着力增强党内政治生活的政治性、时代性、原则性、战斗性，着力增强党自我净化、自我完善、自我革新、自我提高能力。\n\n一、坚定理想信念。共产主义远大理想和中国特色社会主义共同理想，是中国共产党人的精神支柱和政治灵魂。\n二、坚持党的基本路线。党在社会主义初级阶段的基本路线是党和国家的生命线、人民的幸福线。\n三、坚决维护党中央权威。坚持党的领导，首先是坚持党中央的集中统一领导。\n四、严明党的政治纪律。纪律严明是全党统一意志、统一行动、步调一致前进的重要保障。" },
+    { id: "local-007", title: "中国共产党党员权利保障条例", category: "党纪法规", content: "为了发展党内民主，健全党内生活，坚持民主集中制原则，增强党的生机活力，保障党员权利的正常行使和不受侵犯，根据《中国共产党章程》，制定本条例。\n\n党员享有的党章规定的各项权利必须受到尊重和保护，党的任何一级组织、任何党员都无权剥夺。对任何侵犯党员权利的行为，都应当予以追究。\n\n党员应当正确行使党章规定的各项权利，并在宪法和法律的范围内活动，同时必须履行党章规定的义务，不得侵犯其他党员的权利。\n\n坚持在党的纪律面前人人平等，不允许任何党员享有特权。坚持权利与义务相统一。党员应当正确行使党章规定的各项权利，并在宪法和法律的范围内活动。" },
+    { id: "local-008", title: "中国共产党组织处理规定（试行）", category: "党纪法规", content: "组织处理是教育干部、管理干部的必备手段，是全面从严治党的重要措施。\n\n组织处理，是指党组织对违规违纪违法、失职失责失范的领导干部采取的岗位、职务、职级调整措施，包括停职检查、调整职务、责令辞职、免职、降职。\n\n组织处理工作坚持以下原则：\n\n一、全面从严治党、从严管理监督干部；\n二、党委（党组）领导、分级负责；\n三、实事求是、依规依纪依法；\n四、惩前毖后、治病救人。\n\n领导干部在政治表现、履行职责、工作作风、遵守组织制度、道德品行等方面，有苗头性、倾向性或者轻微问题，需要提醒纠正的，应当进行谈话提醒、批评教育。" },
+    { id: "local-009", title: "中华人民共和国监察法", category: "国家法律", content: "为了深化国家监察体制改革，加强对所有行使公权力的公职人员的监督，实现国家监察全面覆盖，深入开展反腐败工作，推进国家治理体系和治理能力现代化，根据宪法，制定本法。\n\n各级监察委员会是行使国家监察职能的专责机关，依照本法对所有行使公权力的公职人员进行监察，调查职务违法和职务犯罪，开展廉政建设和反腐败工作，维护宪法和法律的尊严。\n\n监察委员会依照法律规定独立行使监察权，不受行政机关、社会团体和个人的干涉。监察机关办理职务违法和职务犯罪案件，应当与审判机关、检察机关、执法部门互相配合，互相制约。" },
+    { id: "local-010", title: "中华人民共和国公职人员政务处分法", category: "国家法律", content: "为了规范政务处分，加强对所有行使公权力的公职人员的监督，促进公职人员依法履职、秉公用权、廉洁从政从业、坚持道德操守，根据《中华人民共和国监察法》，制定本法。\n\n政务处分的种类为：\n一、警告；\n二、记过；\n三、记大过；\n四、降级；\n五、撤职；\n六、开除。\n\n公职人员有下列行为之一的，予以警告、记过或者记大过；情节较重的，予以降级或者撤职；情节严重的，予以开除：\n\n（一）散布有损宪法权威、中国共产党领导和国家声誉的言论的；\n（二）参加旨在反对宪法、中国共产党领导和国家的集会、游行、示威等活动的；\n（三）拒不执行或者变相不执行中国共产党和国家的路线方针政策、重大决策部署的。" },
+    { id: "local-011", title: "中华人民共和国监察官法", category: "国家法律", content: "为了加强对监察官的管理和监督，保障监察官依法履行职责，维护监察官合法权益，推进高素质专业化监察官队伍建设，根据宪法和《中华人民共和国监察法》，制定本法。\n\n监察官是依法行使监察权的监察人员。各级监察委员会主任、副主任、委员和监察专员，以及内设机构和派驻机构的监察人员，均为监察官。\n\n监察官应当具备下列条件：\n一、具有中华人民共和国国籍；\n二、忠于宪法，坚持中国共产党领导和社会主义制度；\n三、具有良好的政治素质、道德品行和廉洁作风；\n四、具备普通高等学校本科及以上学历；\n五、具备相应的法律专业知识和工作能力；\n六、通过国家统一法律职业资格考试取得法律职业资格。" },
+    { id: "local-012", title: "中华人民共和国反有组织犯罪法", category: "国家法律", content: "为了预防和惩治有组织犯罪，加强和规范反有组织犯罪工作，维护国家安全、社会秩序、经济秩序，保护公民和组织的合法权益，根据宪法，制定本法。\n\n有组织犯罪，是指《中华人民共和国刑法》第二百九十四条规定的组织、领导、参加黑社会性质组织犯罪，以及黑社会性质组织、恶势力组织实施的犯罪。\n\n反有组织犯罪工作应当坚持专门工作与群众路线相结合，坚持专项治理与系统治理相结合，坚持与反腐败相结合，坚持与加强基层组织建设相结合，惩防并举、标本兼治。\n\n任何单位和个人都有协助、配合有关部门开展反有组织犯罪工作的义务。" },
+    { id: "local-013", title: "中华人民共和国刑法（节选）", category: "国家法律", content: "为了惩罚犯罪，保护人民，根据宪法，结合我国同犯罪作斗争的具体经验及实际情况，制定本法。\n\n法律明文规定为犯罪行为的，依照法律定罪处刑；法律没有明文规定为犯罪行为的，不得定罪处刑。刑罚的轻重，应当与犯罪分子所犯罪行和承担的刑事责任相适应。\n\n【贪污贿赂罪】国家工作人员利用职务上的便利，侵吞、窃取、骗取或者以其他手段非法占有公共财物的，是贪污罪。对犯贪污罪的，根据情节轻重，分别依照规定处罚。\n\n【渎职罪】国家机关工作人员滥用职权或者玩忽职守，致使公共财产、国家和人民利益遭受重大损失的，处三年以下有期徒刑或者拘役。" },
+    { id: "local-014", title: "中华人民共和国刑事诉讼法", category: "国家法律", content: "为了保证刑法的正确实施，惩罚犯罪，保护人民，保障国家安全和社会公共安全，维护社会主义社会秩序，根据宪法，制定本法。\n\n对刑事案件的侦查、拘留、执行逮捕、预审，由公安机关负责。检察、批准逮捕、检察机关直接受理的案件的侦查、提起公诉，由人民检察院负责。审判由人民法院负责。\n\n人民法院、人民检察院和公安机关进行刑事诉讼，必须严格遵守本法和其他法律的有关规定。\n\n国家监察委员会在调查职务违法和职务犯罪过程中，可以采取谈话、讯问、询问、查询、冻结、调取、查封、扣押、搜查、勘验检查、鉴定、留置等措施。" },
+    { id: "local-015", title: "监察机关监督执法工作规定", category: "法规文件", content: "为加强党对纪检监察工作的统一领导，规范监察机关监督执法工作，保障监察机关依法履行职责，根据《中华人民共和国监察法》等法律法规，制定本规定。\n\n监察机关应当依法履行监督、调查、处置职责，对公职人员开展廉政教育，对其依法履职、秉公用权、廉洁从政从业以及道德操守情况进行监督检查。\n\n监察机关开展监督执法工作，应当坚持实事求是，以事实为依据，以法律为准绳；坚持惩前毖后、治病救人，惩戒与教育相结合，做到宽严相济；坚持程序合法、手续完备，规范行使监察权。" },
+    { id: "local-016", title: "纪检监察机关处理检举控告工作规则", category: "法规文件", content: "为了规范纪检监察机关处理检举控告工作，保障党员、群众行使监督权利，维护党员、干部合法权益，根据《中国共产党章程》《中华人民共和国监察法》等有关规定，制定本规则。\n\n任何组织和个人对党组织、党员违反政治纪律、组织纪律、廉洁纪律、群众纪律、工作纪律、生活纪律等党的纪律行为，以及监察对象不依法履职、违反秉公用权、廉洁从政从业以及道德操守等规定的行为，有权向纪检监察机关提出检举控告。\n\n纪检监察机关应当建立健全检举控告保密制度，严格落实保密要求，切实保护检举控告人的合法权益。" },
+    { id: "local-017", title: "中共中央关于加强对\u201c一把手\u201d和领导班子监督的意见", category: "法规文件", content: "加强对主要领导干部和领导班子的监督，是新时代坚持和加强党的全面领导，提高党的建设质量，推动全面从严治党向纵深发展的必然要求。\n\n各级党委（党组）要充分认识加强对\u201c一把手\u201d和领导班子监督的极端重要性和现实紧迫性，把对\u201c一把手\u201d的监督作为重中之重，强化上级党组织监督，做实做细同级监督。\n\n\u201c一把手\u201d要以身作则，自觉接受监督，在履行管党治党责任、严格自律上当标杆、作表率。领导班子成员应当本着对自己、对同志、对班子、对党高度负责的态度，相互提醒、相互监督。\n\n上级\u201c一把手\u201d必须抓好下级\u201c一把手\u201d，将监督下级\u201c一把手\u201d情况作为每年述职的重点内容。" },
+    { id: "local-018", title: "关于实行党风廉政建设责任制的规定", category: "法规文件", content: "为了加强党风廉政建设，明确党政领导班子和领导干部对党风廉政建设应负的责任，保证中共中央、国务院关于党风廉政建设的决策和部署的贯彻落实，维护改革、发展、稳定的大局，根据《中华人民共和国宪法》和《中国共产党章程》，制定本规定。\n\n实行党风廉政建设责任制，要坚持党委统一领导，党政齐抓共管，纪委组织协调，部门各负其责，依靠群众的支持和参与。要把党风廉政建设作为党的建设和政权建设的重要内容，纳入领导班子、领导干部目标管理。\n\n领导班子对职责范围内的党风廉政建设负全面领导责任。领导班子主要负责人是职责范围内的党风廉政建设第一责任人。" },
+    { id: "local-019", title: "党政机关厉行节约反对浪费条例", category: "法规文件", content: "为了进一步弘扬艰苦奋斗、勤俭节约的优良作风，推进党政机关厉行节约反对浪费，建设节约型机关，根据国家有关法律法规和中央有关规定，制定本条例。\n\n本条例适用于党的机关、人大机关、行政机关、政协机关、审判机关、检察机关，以及工会、共青团、妇联等人民团体和参照公务员法管理的事业单位。\n\n党政机关厉行节约反对浪费，应当遵循以下原则：\n\n一、坚持从严从简，勤俭办一切事业，降低公务活动成本；\n二、坚持依法依规，遵守国家法律法规和党内法规制度的相关规定；\n三、坚持总量控制，科学设定相关标准，严格控制经费支出总额；\n四、坚持实事求是，从实际出发安排公务活动，取消不必要的公务活动。" },
+    { id: "local-020", title: "中国共产党纪律检查委员会工作条例", category: "党纪法规", content: "为了加强和规范新时代党的纪律检查委员会工作，根据《中国共产党章程》，制定本条例。\n\n党的各级纪律检查委员会是党内监督专责机关，是党推进全面从严治党、开展党风廉政建设和反腐败斗争的专门力量。\n\n党的各级纪律检查委员会的主要任务是：维护党的章程和其他党内法规，检查党的理论和路线方针政策、党中央决策部署执行情况，协助党的委员会推进全面从严治党、加强党风建设和组织协调反腐败工作。\n\n党的各级纪律检查委员会把坚决维护习近平总书记党中央的核心、全党的核心地位，维护党中央权威和集中统一领导作为最高政治原则和根本政治责任。" },
+    { id: "local-021", title: "中国共产党组织工作条例", category: "党纪法规", content: "为了加强党的组织工作，推进党的组织工作科学化制度化规范化，提高党的组织工作质量，根据《中国共产党章程》和有关党内法规，制定本条例。\n\n党的组织工作是以党的组织体系建设、领导班子和干部队伍建设、人才队伍建设、党员队伍建设为主要内容的实践活动。\n\n党的组织工作遵循以下原则：\n\n一、坚持党的全面领导，坚决维护党中央权威和集中统一领导；\n二、坚持组织路线服务政治路线，围绕中心、服务大局；\n三、坚持党管干部、党管人才，德才兼备、以德为先；\n四、坚持全面从严治党，着力建设忠诚干净担当的高素质干部队伍。" },
+    { id: "local-022", title: "党政领导干部选拔任用工作条例", category: "法规文件", content: "为认真贯彻执行党的干部路线方针政策，落实从严治党、从严管理干部的要求，建立科学规范的党政领导干部选拔任用制度，形成有效管用、简便易行、有利于优秀人才脱颖而出的选人用人机制，推进干部队伍革命化、年轻化、知识化、专业化，建设一支高举中国特色社会主义伟大旗帜，以马克思列宁主义、毛泽东思想、邓小平理论、\u201c三个代表\u201d重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，忠诚干净担当的高素质专业化党政领导干部队伍，保证党的基本路线全面贯彻执行和中国特色社会主义事业顺利发展，根据《中国共产党章程》等党内法规和国家有关法律法规，制定本条例。\n\n选拔任用党政领导干部，必须坚持下列原则：\n\n一、党管干部；\n二、德才兼备、以德为先，五湖四海、任人唯贤；\n三、事业为上、人岗相适、人事相宜；\n四、公道正派、注重实绩、群众公认；\n五、民主集中制；\n六、依法依规办事。" },
+    { id: "local-023", title: "干部人事档案工作条例", category: "法规文件", content: "为了贯彻新时代党的组织路线，落实从严管理干部要求，充分发挥干部人事档案在建设高素质专业化干部队伍中的重要作用，推动干部人事档案工作科学化、制度化、规范化，根据《中国共产党章程》等党内法规和《中华人民共和国档案法》等国家法律法规，制定本条例。\n\n干部人事档案是各级党委（党组）和组织人事等有关部门在党的组织建设、干部人事管理、人才服务等工作中形成的，反映干部个人政治品质、道德品行、思想认识、学习工作经历、专业素养、工作作风、工作实绩、廉洁自律、遵纪守法以及家庭状况、社会关系等情况的历史记录材料。\n\n干部人事档案工作应当遵循以下原则：\n\n一、党管干部、党管人才；\n二、依规依法、全面从严；\n三、分级负责、集中管理；\n四、真实准确、完整规范；\n五、方便利用、安全保密。" },
+    { id: "local-024", title: "中国共产党党员教育管理工作条例", category: "党纪法规", content: "为了深入学习贯彻习近平新时代中国特色社会主义思想，加强党员教育管理工作，提高党员队伍建设质量，保持党员队伍的先进性和纯洁性，根据《中国共产党章程》和有关党内法规，制定本条例。\n\n党员教育管理是党的建设基础性经常性工作。党组织应当加强党员教育管理，引导党员坚定共产主义远大理想和中国特色社会主义共同理想，增强\u201c四个意识\u201d、坚定\u201c四个自信\u201d、做到\u201c两个维护\u201d，增强党性，提高素质，认真履行义务，正确行使权利，充分发挥先锋模范作用。\n\n党员教育管理遵循以下原则：\n\n一、坚持党要管党、全面从严治党；\n二、坚持以党的政治建设为统领；\n三、坚持围绕中心、服务大局；\n四、坚持从实际出发，加强分类指导。" },
+    { id: "local-025", title: "中国共产党支部工作条例（试行）", category: "党纪法规", content: "为了坚持和加强党的全面领导，弘扬\u201c支部建在连上\u201d光荣传统，落实党要管党、全面从严治党要求，全面提升党支部组织力，强化党支部政治功能，充分发挥党支部战斗堡垒作用，巩固党长期执政的组织基础，根据《中国共产党章程》和有关党内法规，制定本条例。\n\n党支部是党的基础组织，是党组织开展工作的基本单元，是党在社会基层组织中的战斗堡垒，是党的全部工作和战斗力的基础，担负直接教育党员、管理党员、监督党员和组织群众、宣传群众、凝聚群众、服务群众的职责。\n\n党支部工作必须遵循以下原则：\n\n一、坚持以马克思列宁主义、毛泽东思想、邓小平理论、\u201c三个代表\u201d重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导；\n二、坚持把党的政治建设摆在首位；\n三、坚持践行党的宗旨和群众路线；\n四、坚持民主集中制。" },
+    { id: "local-026", title: "中国共产党农村基层组织工作条例", category: "党纪法规", content: "农村工作在党和国家事业全局中具有重要战略地位，是全党工作的重中之重。为了加强和改进党的农村基层组织建设，加强和改善党对农村工作的领导，推动农村经济发展和社会进步，保证党在农村改革和发展目标的实现，根据《中国共产党章程》制定本条例。\n\n乡镇党的委员会和村党组织是党在农村的基层组织，是党在农村全部工作和战斗力的基础，全面领导乡镇、村的各类组织和各项工作。\n\n党的农村基层组织应当以提升组织力为重点，突出政治功能，把农村基层党组织建设成为宣传党的主张、贯彻党的决定、领导基层治理、团结动员群众、推动改革发展的坚强战斗堡垒。" },
+    { id: "local-027", title: "中国共产党党和国家机关基层组织工作条例", category: "党纪法规", content: "为了加强和改进党和国家机关党的工作，充分发挥机关基层党组织的作用，根据《中国共产党章程》和党内有关规定，结合机关工作实际，制定本条例。\n\n机关基层党组织在上级党的委员会或者党的机关工作委员会和本单位党组（党委）领导下，协助行政负责人完成任务，改进工作，对包括行政负责人在内的每个党员进行教育、管理、监督，不领导本单位业务工作。\n\n机关基层党组织应当坚持党要管党、全面从严治党，以党的政治建设为统领，以提升组织力为重点，以党支部建设为基础，全面提高机关党的建设质量，在深入学习贯彻习近平新时代中国特色社会主义思想上作表率。" },
+    { id: "local-028", title: "中国共产党国有企业基层组织工作条例（试行）", category: "党纪法规", content: "为了加强和改进国有企业党的建设，坚持和加强党对国有企业的全面领导，根据《中国共产党章程》和有关法律，制定本条例。\n\n国有企业是中国特色社会主义的重要物质基础和政治基础，是党执政兴国的重要支柱和依靠力量。坚持党的领导、加强党的建设是国有企业的\u201c根\u201d和\u201c魂\u201d，是我国国有企业的光荣传统和独特优势。\n\n国有企业党组织必须把党的政治建设摆在首位，担负起党的政治建设责任，提高政治站位，强化政治引领，增强政治能力，涵养政治生态，防范政治风险，坚决落实党中央决策部署，推动企业聚焦主责主业，服务国家发展战略。" },
+    { id: "local-029", title: "党委（党组）落实全面从严治党主体责任规定", category: "法规文件", content: "为了全面落实党委（党组）全面从严治党主体责任，推动全面从严治党向纵深发展，根据《中国共产党章程》和有关党内法规，制定本规定。\n\n党委（党组）必须深入贯彻全面从严治党方针，以党的政治建设为统领，全面推进党的政治建设、思想建设、组织建设、作风建设、纪律建设，把制度建设贯穿其中，深入推进反腐败斗争。\n\n党委（党组）落实全面从严治党主体责任，应当遵循以下原则：\n\n一、坚持紧紧围绕加强和改善党的全面领导；\n二、坚持全面从严治党各领域各方面各环节全覆盖；\n三、坚持真管真严、敢管敢严、长管长严；\n四、坚持全面从严治党过程和效果相统一。\n\n地方党委应当将党的建设与经济社会发展同谋划、同部署、同推进、同考核。" },
+    { id: "local-030", title: "关于改进工作作风、密切联系群众的八项规定", category: "法规文件", content: "中共中央政治局关于改进工作作风、密切联系群众的规定：\n\n一、要改进调查研究，到基层调研要深入了解真实情况，总结经验、研究问题、解决困难、指导工作，向群众学习、向实践学习，多同群众座谈，多同干部谈心，多商量讨论，多解剖典型，多到困难和矛盾集中、群众意见多的地方去，切忌走过场、搞形式主义。\n\n二、要精简会议活动，切实改进会风，严格控制以中央名义召开的各类全国性会议和举行的重大活动，不开泛泛部署工作和提要求的会。\n\n三、要精简文件简报，切实改进文风，没有实质内容、可发可不发的文件、简报一律不发。\n\n四、要规范出访活动，从外交工作大局需要出发合理安排出访活动。\n\n五、要改进警卫工作，坚持有利于联系群众的原则，减少交通管制。\n\n六、要改进新闻报道，中央政治局同志出席会议和活动应根据工作需要、新闻价值、社会效果决定是否报道。\n\n七、要严格文稿发表，除中央统一安排外，个人不公开出版著作、讲话单行本。\n\n八、要厉行勤俭节约，严格遵守廉洁从政有关规定，严格执行住房、车辆配备等有关工作和生活待遇的规定。" }
+  ];
+
+  function localSearchRegulations(keyword) {
+    var kw = keyword.trim().toLowerCase();
+    if (!kw) return [];
+    return SIMULATED_REGULATIONS.filter(function(reg) {
+      return reg.title.toLowerCase().indexOf(kw) !== -1;
+    });
+  }
+  
+  function renderLawResults(results, keyword) {
+    if (!results.length) {
+      lawResults.innerHTML = '<div class="law-loading">未找到匹配的法规文件，请尝试其他关键词</div>';
+      renderSearchHistory();
+      return;
+    }
+    lawResults.innerHTML = "";
+    results.forEach(function(reg) {
+      var card = document.createElement("div");
+      card.className = "law-result-card";
+      card.innerHTML =
+        '<div class="law-result-icon">' + LAW_ICON + '</div>' +
+        '<div class="law-result-body">' +
+          '<div class="law-result-title">' + escapeHtml(reg.title) + '</div>' +
+          '<div class="law-result-cat">' + escapeHtml(reg.category || "党纪法规") + (reg.source ? ' · ' + reg.source : '') + '</div>' +
+        '</div>';
+      card.addEventListener("click", function() { openRegulationReader(reg); });
+      lawResults.appendChild(card);
+    });
+  }
+  
+  lawSearchBtn.addEventListener("click", function() {
+    var kw = lawSearchInput.value.trim();
+    if (kw) searchLawRegulations(kw);
+  });
+  lawSearchInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      var kw = lawSearchInput.value.trim();
+      if (kw) searchLawRegulations(kw);
+    }
+  });
+  lawSearchInput.addEventListener("focus", function() {
+    if (!lawResults.innerHTML) renderSearchHistory();
+  });
+
+  /* ---------- Regulation reader with keyword search ---------- */
+  var keywordSearchBar = document.getElementById("keyword-search-bar");
+  var keywordInput = document.getElementById("keyword-input");
+  var matchCount = document.getElementById("match-count");
+  var kwPrevBtn = document.getElementById("kw-prev");
+  var kwNextBtn = document.getElementById("kw-next");
+  var currentMatches = [];
+  var currentMatchIdx = -1;
+  var isRegulationMode = false;
+  
+  function openRegulationReader(reg) {
+    isRegulationMode = true;
+    readerTitle.textContent = reg.title;
+    readerSource.textContent = reg.source || ((reg.id && reg.id.indexOf("local-") === 0) ? "本地释义" : "中央纪委国家监委网站");
+    readerBody.innerHTML = '<div class="law-loading">正在加载法规全文...</div>';
+    keywordSearchBar.style.display = "flex";
+    readerView.classList.add("open");
+    readerView.scrollTop = 0;
+    hideToolbar();
+
+    // 本地模拟数据：显示内置释义
+    if (reg.id && reg.id.indexOf("local-") === 0) {
+      if (reg.content) {
+        var data = { paragraphs: reg.content.split("\n\n") };
+        renderRegulationBody(data);
+      } else {
+        readerBody.innerHTML = '<div class="law-local-hint">' +
+          '<div class="law-local-icon">' + LAW_ICON + '</div>' +
+          '<div class="law-local-title">' + escapeHtml(reg.title) + '</div>' +
+          '<div class="law-local-note">' +
+            '<p>该法规暂无本地释义，请运行 <code>node fetch-sources.mjs --serve</code> 启动后端查看完整全文。</p>' +
+          '</div>' +
+          '</div>';
+      }
+      return;
+    }
+
+    // Fetch full content by regulation ID
+    var url = "/api/regulations/content?id=" + encodeURIComponent(reg.id);
+    fetch(url)
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        var data = resp.data;
+        if (!data || !data.content) {
+          readerBody.innerHTML = '<div class="law-loading">加载失败，请重试</div>';
+          return;
+        }
+        renderRegulationBody(data);
+      })
+      .catch(function() {
+        readerBody.innerHTML = '<div class="law-loading">加载失败，请检查后端服务</div>';
+      });
+  }
+  
+  function renderRegulationBody(data) {
+    readerBody.innerHTML = "";
+    var paragraphs = (data.paragraphs || []).filter(function(p) { return p.trim().length > 0; });
+    if (!paragraphs.length) paragraphs = ["（暂无正文）"];
+    paragraphs.forEach(function(text) {
+      var p = document.createElement("p");
+      var span = document.createElement("span");
+      span.className = "highlightable reg-text";
+      span.textContent = text;
+      p.appendChild(span);
+      readerBody.appendChild(p);
+    });
+  }
+  
+  /* Keyword search within regulation */
+  function performKeywordSearch() {
+    var kw = keywordInput.value.trim();
+    // Clear previous highlights
+    var oldHighlights = readerBody.querySelectorAll(".kw-highlight");
+    oldHighlights.forEach(function(h) {
+      var parent = h.parentNode;
+      parent.replaceChild(document.createTextNode(h.textContent), h);
+      parent.normalize();
+    });
+    currentMatches = [];
+    currentMatchIdx = -1;
+    matchCount.textContent = "0/0";
+    
+    if (!kw) return;
+    
+    // Search in all text nodes within reader body
+    var walker = document.createTreeWalker(readerBody, NodeFilter.SHOW_TEXT, null, false);
+    var textNodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.textContent.trim().length > 0) textNodes.push(node);
+    }
+    
+    var kwLower = kw.toLowerCase();
+    textNodes.forEach(function(textNode) {
+      var text = textNode.textContent;
+      var lowerText = text.toLowerCase();
+      var idx = 0;
+      var parts = [];
+      var lastEnd = 0;
+      while ((idx = lowerText.indexOf(kwLower, lastEnd)) !== -1) {
+        if (idx > lastEnd) parts.push({ type: "text", value: text.substring(lastEnd, idx) });
+        parts.push({ type: "match", value: text.substring(idx, idx + kw.length) });
+        lastEnd = idx + kw.length;
+      }
+      if (parts.length > 0) {
+        if (lastEnd < text.length) parts.push({ type: "text", value: text.substring(lastEnd) });
+        var frag = document.createDocumentFragment();
+        parts.forEach(function(part) {
+          if (part.type === "match") {
+            var mark = document.createElement("span");
+            mark.className = "kw-highlight";
+            mark.textContent = part.value;
+            frag.appendChild(mark);
+            currentMatches.push(mark);
+          } else {
+            frag.appendChild(document.createTextNode(part.value));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      }
+    });
+    
+    if (currentMatches.length > 0) {
+      currentMatchIdx = 0;
+      highlightCurrentMatch();
+      matchCount.textContent = "1/" + currentMatches.length;
+    } else {
+      matchCount.textContent = "0/0";
+    }
+  }
+  
+  function highlightCurrentMatch() {
+    currentMatches.forEach(function(m, i) {
+      m.classList.toggle("current", i === currentMatchIdx);
+    });
+    if (currentMatchIdx >= 0 && currentMatches[currentMatchIdx]) {
+      currentMatches[currentMatchIdx].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+  
+  keywordInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") { e.preventDefault(); performKeywordSearch(); }
+  });
+  kwPrevBtn.addEventListener("click", function() {
+    if (currentMatches.length === 0) return;
+    currentMatchIdx = (currentMatchIdx - 1 + currentMatches.length) % currentMatches.length;
+    highlightCurrentMatch();
+    matchCount.textContent = (currentMatchIdx + 1) + "/" + currentMatches.length;
+  });
+  kwNextBtn.addEventListener("click", function() {
+    if (currentMatches.length === 0) return;
+    currentMatchIdx = (currentMatchIdx + 1) % currentMatches.length;
+    highlightCurrentMatch();
+    matchCount.textContent = (currentMatchIdx + 1) + "/" + currentMatches.length;
+  });
+  
+  // A new input triggers re-search after a debounce
+  var kwSearchTimer = null;
+  keywordInput.addEventListener("input", function() {
+    if (kwSearchTimer) clearTimeout(kwSearchTimer);
+    kwSearchTimer = setTimeout(performKeywordSearch, 500);
+  });
+
+  /* ---------- Init ---------- */
+  renderList();
+  // 初始不加载法规列表，仅显示搜索历史（如有）
+  renderSearchHistory();
+  try { TwelveStore.fetchFromBackend().then(function() { renderList(); }); } catch(e) {}
+})();
+</script>
+
+    <style>
+  /* ---------- Base layout ---------- */
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding-bottom: 96px;
+    background: var(--twelve-background, #F7FAF8);
+    color: var(--twelve-foreground);
+    font-family: var(--twelve-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Top bar ---------- */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--twelve-card);
+    border-bottom: 1px solid var(--twelve-border);
+  }
+  .top-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--twelve-foreground);
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: var(--twelve-primary-500);
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .icon-btn:active { transform: scale(0.94); }
+  .icon-btn svg { width: 20px; height: 20px; }
+
+  /* ---------- Segmented tabs ---------- */
+  .segmented {
+    display: flex;
+    background: var(--twelve-muted);
+    border-radius: 8px;
+    padding: 3px;
+    margin: 14px 16px 12px;
+  }
+  .seg-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--twelve-muted-foreground);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+  }
+  .seg-tab.active {
+    background: var(--twelve-card);
+    color: var(--twelve-primary-500);
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  /* ---------- Quotes header with refresh ---------- */
+  .quotes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 4px;
+  }
+  .quotes-header-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--twelve-foreground);
+  }
+  .quotes-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--twelve-muted);
+    color: var(--twelve-muted-foreground);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .quotes-refresh-btn:hover {
+    background: var(--twelve-primary-100);
+    color: var(--twelve-primary-700);
+  }
+  .quotes-refresh-btn:active { transform: scale(0.96); }
+  .quotes-refresh-btn.refreshing {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  .quotes-refresh-btn.refreshing svg {
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ---------- Reading list ---------- */
+  .reading-list {
+    padding: 4px 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .reading-card {
+    background: var(--twelve-card);
+    border: 1px solid var(--twelve-border);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.18s;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .reading-card:active { transform: scale(0.985); }
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--twelve-primary-50);
+    color: var(--twelve-primary-500);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-icon svg { width: 22px; height: 22px; }
+  .card-body { flex: 1; min-width: 0; }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--twelve-foreground);
+    margin: 0 0 4px;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-meta {
+    font-size: 12.5px;
+    color: var(--twelve-muted-foreground);
+    margin-bottom: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .card-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--twelve-muted);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--twelve-primary-500);
+    border-radius: 9999px;
+    transition: width 0.3s;
+  }
+  .progress-text {
+    font-size: 11.5px;
+    color: var(--twelve-muted-foreground);
+    flex-shrink: 0;
+  }
+  .tag-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 11px;
+    background: var(--twelve-primary-50);
+    color: var(--twelve-primary-600);
+    border-radius: 9999px;
+    font-weight: 500;
+    margin-left: 6px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--twelve-muted-foreground);
+    font-size: 14px;
+  }
+  .empty-state svg {
+    width: 44px; height: 44px;
+    margin: 0 auto 12px;
+    opacity: 0.45;
+    display: block;
+  }
+
+  /* ---------- Modal (bottom sheet) ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal.open { display: flex; }
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+  }
+  .modal-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: var(--twelve-card);
+    border-radius: 16px 16px 0 0;
+    padding: 20px 18px 24px;
+    max-height: 86vh;
+    overflow-y: auto;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
+    animation: sheetUp 0.22s ease;
+  }
+  @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .sheet-handle {
+    width: 36px; height: 4px;
+    background: var(--twelve-border);
+    border-radius: 9999px;
+    margin: 0 auto 14px;
+  }
+  .sheet-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: var(--twelve-foreground);
+  }
+  .field-label {
+    font-size: 12.5px;
+    color: var(--twelve-muted-foreground);
+    margin: 12px 0 6px;
+    font-weight: 500;
+  }
+  .type-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .type-opt {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    border: 1px solid var(--twelve-border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--twelve-muted-foreground);
+    background: var(--twelve-card);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .type-opt.active {
+    border-color: var(--twelve-primary-500);
+    color: var(--twelve-primary-600);
+    background: var(--twelve-primary-50);
+    font-weight: 600;
+  }
+  .input, .textarea {
+    width: 100%;
+    border: 1px solid var(--twelve-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background: var(--twelve-card);
+    color: var(--twelve-foreground);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .input:focus, .textarea:focus { border-color: var(--twelve-primary-500); }
+  .textarea { resize: vertical; min-height: 160px; line-height: 1.6; }
+  .field-label { display: flex; align-items: center; justify-content: space-between; }
+  .file-upload-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 500;
+    color: var(--twelve-primary-600, #0E8A4E);
+    cursor: pointer; user-select: none;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--twelve-primary-50, #ECFBF3);
+    transition: background 0.15s;
+  }
+  .file-upload-btn:hover { background: var(--twelve-primary-100, #D2F5E0); }
+  .content-stats {
+    font-size: 12px; color: var(--twelve-muted-foreground);
+    margin-top: 4px; padding: 0 2px;
+  }
+  .sheet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn {
+    flex: 1;
+    padding: 11px 0;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--twelve-primary-500); color: #fff; }
+  .btn-ghost { background: var(--twelve-muted); color: var(--twelve-foreground); }
+  .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+  /* ---------- Reader view (overlay) ---------- */
+  .reader-view {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--twelve-card);
+    max-width: 430px;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow-y: auto;
+    display: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reader-view.open { display: block; }
+  .reader-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--twelve-card);
+    border-bottom: 1px solid var(--twelve-border);
+  }
+  .reader-back {
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: none; background: transparent;
+    color: var(--twelve-foreground);
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .reader-back:active { background: var(--twelve-muted); }
+  .reader-back svg { width: 22px; height: 22px; }
+  .reader-title-wrap { flex: 1; min-width: 0; }
+  .reader-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--twelve-foreground);
+    margin: 0;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reader-source {
+    font-size: 12px;
+    color: var(--twelve-muted-foreground);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reader-body {
+    padding: 24px 20px 120px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--twelve-foreground);
+  }
+  .reader-body p {
+    margin: 0 0 18px;
+    text-indent: 2em;
+  }
+  .reader-body p:last-child { margin-bottom: 0; }
+
+  /* ---------- Highlightable spans ---------- */
+  .highlightable {
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s;
+    padding: 1px 1px;
+  }
+  .highlightable.selected {
+    background: var(--twelve-primary-50);
+  }
+  mark.highlighted, .highlighted {
+    background: var(--twelve-primary-100);
+    color: var(--twelve-primary-800);
+    padding: 1px 3px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  /* ---------- Highlight toolbar ---------- */
+  .highlight-toolbar {
+    position: fixed;
+    z-index: 150;
+    background: var(--twelve-card);
+    border: 1px solid var(--twelve-border);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    padding: 6px 8px;
+    display: none;
+    transform: translate(-50%, -100%);
+    margin-top: -8px;
+  }
+  .highlight-toolbar.visible { display: flex; align-items: center; }
+  .excerpt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--twelve-primary-500);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .excerpt-btn:active { transform: scale(0.96); }
+  .excerpt-btn svg { width: 14px; height: 14px; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--twelve-neutral-900);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, -4px);
+  }
+
+  /* ---------- Tab views ---------- */
+  .tab-view { display: block; }
+  
+  /* ---------- Law search ---------- */
+  .law-search-box {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 8px;
+  }
+  .law-search-input {
+    flex: 1;
+    border: 1px solid var(--twelve-border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    background: var(--twelve-card);
+    color: var(--twelve-foreground);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .law-search-input:focus { border-color: var(--twelve-primary-500); }
+  .law-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--twelve-primary-500);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s;
+    flex-shrink: 0;
+  }
+  .law-search-btn:active { transform: scale(0.96); }
+  .law-search-hint {
+    padding: 4px 16px 12px;
+    font-size: 12.5px;
+    color: var(--twelve-muted-foreground);
+  }
+  .law-search-history {
+    padding: 0 16px 12px;
+  }
+  .law-search-history .history-label {
+    font-size: 11.5px;
+    color: var(--twelve-muted-foreground);
+    margin-bottom: 8px;
+  }
+  .law-search-history .history-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .law-search-history .history-tag {
+    display: inline-block;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: var(--twelve-muted);
+    color: var(--twelve-foreground);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+  }
+  .law-search-history .history-tag:hover {
+    background: var(--twelve-primary-100);
+    color: var(--twelve-primary-700);
+  }
+  .law-results {
+    padding: 0 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .law-result-card {
+    background: var(--twelve-card);
+    border: 1px solid var(--twelve-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.18s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .law-result-card:active { transform: scale(0.985); }
+  .law-result-icon {
+    width: 36px; height: 36px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--twelve-primary-50);
+    color: var(--twelve-primary-500);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .law-result-icon svg { width: 20px; height: 20px; }
+  .law-result-body { flex: 1; min-width: 0; }
+  .law-result-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--twelve-foreground);
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+  .law-result-cat {
+    font-size: 12px;
+    color: var(--twelve-muted-foreground);
+  }
+  .law-loading {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--twelve-muted-foreground);
+    font-size: 13.5px;
+  }
+  .law-local-hint {
+    text-align: center;
+    padding: 32px 16px;
+  }
+  .law-local-icon {
+    width: 48px; height: 48px;
+    margin: 0 auto 16px;
+    border-radius: 12px;
+    background: var(--twelve-primary-50);
+    color: var(--twelve-primary-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .law-local-icon svg { width: 24px; height: 24px; }
+  .law-local-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--twelve-foreground);
+    margin-bottom: 6px;
+  }
+  .law-local-cat {
+    font-size: 12px;
+    color: var(--twelve-muted-foreground);
+    margin-bottom: 20px;
+  }
+  .law-local-note {
+    font-size: 13px;
+    color: var(--twelve-muted-foreground);
+    line-height: 1.8;
+    background: var(--twelve-muted);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: left;
+  }
+  .law-local-note p { margin: 0 0 6px; }
+  .law-local-note p:last-child { margin-bottom: 0; }
+  .law-local-note code {
+    background: var(--twelve-card);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: var(--twelve-font-mono);
+  }
+  
+  /* ---------- Keyword search bar in reader ---------- */
+  .keyword-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: var(--twelve-muted);
+    border-bottom: 1px solid var(--twelve-border);
+  }
+  .keyword-input {
+    flex: 1;
+    border: 1px solid var(--twelve-border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 13px;
+    background: var(--twelve-card);
+    color: var(--twelve-foreground);
+    font-family: inherit;
+    outline: none;
+  }
+  .keyword-input:focus { border-color: var(--twelve-primary-500); }
+  .keyword-nav-btn {
+    width: 30px; height: 30px;
+    border: 1px solid var(--twelve-border);
+    background: var(--twelve-card);
+    color: var(--twelve-foreground);
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .keyword-nav-btn:active { background: var(--twelve-muted); }
+  .match-count {
+    font-size: 12px;
+    color: var(--twelve-muted-foreground);
+    min-width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  
+  /* ---------- Keyword highlight ---------- */
+  .kw-highlight {
+    background: var(--twelve-primary-100);
+    color: var(--twelve-primary-800);
+    border-radius: 2px;
+    padding: 0 1px;
+  }
+  .kw-highlight.current {
+    background: var(--twelve-primary-500);
+    color: #fff;
+  }
+
+
+</style>
+</body>
+</html>

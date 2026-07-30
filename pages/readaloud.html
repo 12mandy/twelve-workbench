@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十二 · 每日跟读</title>
+    <style id="theme-vars">
+/* ============================================================
+   十二 · 个人工作台 — Brand Design Tokens
+   Fresh leaf-green primary, restrained radius, clean sans-serif.
+   Light + Dark dual mode. Single brand hue only.
+   ============================================================ */
+/* @brand-prefix twelve */
+/* @semantic-alias background --twelve-background */
+/* @semantic-alias foreground --twelve-foreground */
+/* @semantic-alias card --twelve-card */
+/* @semantic-alias card-foreground --twelve-card-foreground */
+/* @semantic-alias popover --twelve-popover */
+/* @semantic-alias popover-foreground --twelve-popover-foreground */
+/* @semantic-alias primary --twelve-primary */
+/* @semantic-alias primary-foreground --twelve-primary-foreground */
+/* @semantic-alias muted --twelve-muted */
+/* @semantic-alias muted-foreground --twelve-muted-foreground */
+/* @semantic-alias border --twelve-border */
+/* @semantic-alias input --twelve-input */
+/* @semantic-alias ring --twelve-ring */
+/* @semantic-alias radius-sm --twelve-radius-small */
+/* @semantic-alias radius-md --twelve-radius-medium */
+/* @semantic-alias radius-lg --twelve-radius-large */
+
+/* ---------- Light Mode (default) ---------- */
+:root,
+.light {
+  /* Brand primary scale (leaf green) */
+  --twelve-primary-50: #ECFBF3;
+  --twelve-primary-100: #D2F5E0;
+  --twelve-primary-200: #A9EBC4;
+  --twelve-primary-300: #6FDAA0;
+  --twelve-primary-400: #38C57D;
+  --twelve-primary-500: #15A05C; /* primary */
+  --twelve-primary-600: #0E8A4E;
+  --twelve-primary-700: #0B6E3F;
+  --twelve-primary-800: #0A5733;
+  --twelve-primary-900: #08472B;
+
+  /* Neutral scale (warm gray-green) */
+  --twelve-neutral-0: #FFFFFF;
+  --twelve-neutral-50: #F7FAF8;
+  --twelve-neutral-100: #EFF4F1;
+  --twelve-neutral-200: #E0E8E3;
+  --twelve-neutral-300: #CAD6CF;
+  --twelve-neutral-400: #A3B4AA;
+  --twelve-neutral-500: #7A8C82;
+  --twelve-neutral-600: #5A6B61;
+  --twelve-neutral-700: #44524A;
+  --twelve-neutral-800: #2F3A34;
+  --twelve-neutral-900: #1E2622;
+
+  /* Semantic state colors */
+  --state-success: #15A05C;
+  --state-warning: #D98C00;
+  --state-error: #D63B3B;
+  --state-info: #2E86C1;
+
+  /* Surface semantics */
+  --twelve-background: var(--twelve-neutral-50);
+  --twelve-foreground: var(--twelve-neutral-900);
+  --twelve-card: #FFFFFF;
+  --twelve-card-foreground: var(--twelve-neutral-900);
+  --twelve-popover: #FFFFFF;
+  --twelve-popover-foreground: var(--twelve-neutral-900);
+  --twelve-primary: var(--twelve-primary-500);
+  --twelve-primary-foreground: #FFFFFF;
+  --twelve-muted: var(--twelve-neutral-100);
+  --twelve-muted-foreground: var(--twelve-neutral-500);
+  --twelve-border: var(--twelve-neutral-200);
+  --twelve-input: var(--twelve-neutral-200);
+  --twelve-ring: var(--twelve-primary-500);
+
+  /* Radius (restrained) */
+  --twelve-radius-small: 4px;
+  --twelve-radius-medium: 8px;
+  --twelve-radius-large: 12px;
+  --twelve-radius-full: 9999px;
+
+  /* Typography */
+  --twelve-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --twelve-font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+/* ---------- Dark Mode ---------- */
+.dark {
+  --twelve-primary-50: #0A2A1B;
+  --twelve-primary-100: #0E3A26;
+  --twelve-primary-200: #155034;
+  --twelve-primary-300: #1E6B46;
+  --twelve-primary-400: #2A8A5C;
+  --twelve-primary-500: #38C57D;
+  --twelve-primary-600: #4FD592;
+  --twelve-primary-700: #6FE0A8;
+  --twelve-primary-800: #95E9C0;
+  --twelve-primary-900: #C0F2DA;
+
+  --twelve-neutral-0: #0E1311;
+  --twelve-neutral-50: #161D1A;
+  --twelve-neutral-100: #1E2723;
+  --twelve-neutral-200: #2A3631;
+  --twelve-neutral-300: #3C4A43;
+  --twelve-neutral-400: #5A6B61;
+  --twelve-neutral-500: #7A8C82;
+  --twelve-neutral-600: #A3B4AA;
+  --twelve-neutral-700: #CAD6CF;
+  --twelve-neutral-800: #E0E8E3;
+  --twelve-neutral-900: #F7FAF8;
+
+  --state-success: #38C57D;
+  --state-warning: #E8A830;
+  --state-error: #EC5B5B;
+  --state-info: #4FA3D8;
+
+  --twelve-background: var(--twelve-neutral-50);
+  --twelve-foreground: var(--twelve-neutral-900);
+  --twelve-card: var(--twelve-neutral-100);
+  --twelve-card-foreground: var(--twelve-neutral-900);
+  --twelve-popover: var(--twelve-neutral-100);
+  --twelve-popover-foreground: var(--twelve-neutral-900);
+  --twelve-primary: var(--twelve-primary-500);
+  --twelve-primary-foreground: #0E1311;
+  --twelve-muted: var(--twelve-neutral-200);
+  --twelve-muted-foreground: var(--twelve-neutral-500);
+  --twelve-border: var(--twelve-neutral-200);
+  --twelve-input: var(--twelve-neutral-200);
+  --twelve-ring: var(--twelve-primary-500);
+}
+
+/* ---------- Base typography ---------- */
+body {
+  font-family: var(--twelve-font-sans);
+  background-color: var(--twelve-background);
+  color: var(--twelve-foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.twelve-display {
+  font-family: var(--twelve-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.twelve-body {
+  font-family: var(--twelve-font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--twelve-background);
+    --color-foreground: var(--twelve-foreground);
+    --color-card: var(--twelve-card);
+    --color-card-foreground: var(--twelve-card-foreground);
+    --color-popover: var(--twelve-popover);
+    --color-popover-foreground: var(--twelve-popover-foreground);
+    --color-primary: var(--twelve-primary);
+    --color-primary-foreground: var(--twelve-primary-foreground);
+    --color-muted: var(--twelve-muted);
+    --color-muted-foreground: var(--twelve-muted-foreground);
+    --color-border: var(--twelve-border);
+    --color-input: var(--twelve-input);
+    --color-ring: var(--twelve-ring);
+    --radius-sm: var(--twelve-radius-small);
+    --radius-md: var(--twelve-radius-medium);
+    --radius-lg: var(--twelve-radius-large);
+  }
+  @layer base {
+    body { background: var(--twelve-background); color: var(--twelve-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--twelve-background); }
+      .text-background { color: var(--twelve-background); }
+      .border-background { border-color: var(--twelve-background); }
+      .ring-background { --tw-ring-color: var(--twelve-background); }
+      .bg-foreground { background-color: var(--twelve-foreground); }
+      .text-foreground { color: var(--twelve-foreground); }
+      .border-foreground { border-color: var(--twelve-foreground); }
+      .ring-foreground { --tw-ring-color: var(--twelve-foreground); }
+      .bg-card { background-color: var(--twelve-card); }
+      .text-card { color: var(--twelve-card); }
+      .border-card { border-color: var(--twelve-card); }
+      .ring-card { --tw-ring-color: var(--twelve-card); }
+      .bg-card-foreground { background-color: var(--twelve-card-foreground); }
+      .text-card-foreground { color: var(--twelve-card-foreground); }
+      .border-card-foreground { border-color: var(--twelve-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--twelve-card-foreground); }
+      .bg-popover { background-color: var(--twelve-popover); }
+      .text-popover { color: var(--twelve-popover); }
+      .border-popover { border-color: var(--twelve-popover); }
+      .ring-popover { --tw-ring-color: var(--twelve-popover); }
+      .bg-popover-foreground { background-color: var(--twelve-popover-foreground); }
+      .text-popover-foreground { color: var(--twelve-popover-foreground); }
+      .border-popover-foreground { border-color: var(--twelve-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--twelve-popover-foreground); }
+      .bg-primary { background-color: var(--twelve-primary); }
+      .text-primary { color: var(--twelve-primary); }
+      .border-primary { border-color: var(--twelve-primary); }
+      .ring-primary { --tw-ring-color: var(--twelve-primary); }
+      .bg-primary-foreground { background-color: var(--twelve-primary-foreground); }
+      .text-primary-foreground { color: var(--twelve-primary-foreground); }
+      .border-primary-foreground { border-color: var(--twelve-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--twelve-primary-foreground); }
+      .bg-muted { background-color: var(--twelve-muted); }
+      .text-muted { color: var(--twelve-muted); }
+      .border-muted { border-color: var(--twelve-muted); }
+      .ring-muted { --tw-ring-color: var(--twelve-muted); }
+      .bg-muted-foreground { background-color: var(--twelve-muted-foreground); }
+      .text-muted-foreground { color: var(--twelve-muted-foreground); }
+      .border-muted-foreground { border-color: var(--twelve-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--twelve-muted-foreground); }
+      .bg-border { background-color: var(--twelve-border); }
+      .text-border { color: var(--twelve-border); }
+      .border-border { border-color: var(--twelve-border); }
+      .ring-border { --tw-ring-color: var(--twelve-border); }
+      .bg-input { background-color: var(--twelve-input); }
+      .text-input { color: var(--twelve-input); }
+      .border-input { border-color: var(--twelve-input); }
+      .ring-input { --tw-ring-color: var(--twelve-input); }
+      .bg-ring { background-color: var(--twelve-ring); }
+      .text-ring { color: var(--twelve-ring); }
+      .border-ring { border-color: var(--twelve-ring); }
+      .ring-ring { --tw-ring-color: var(--twelve-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="top-bar">
+    <div class="top-titles">
+      <div class="top-title">每日跟读</div>
+      <div class="top-sub">朗读 · 感悟 · 积累</div>
+    </div>
+    <button class="refresh-btn" data-dom-id="btn-refresh-readaloud" aria-label="刷新">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg>
+      <span data-dom-id="refresh-label">刷新</span>
+    </button>
+  </header>
+
+  <div class="page">
+
+    <!-- ============ TODAY'S FEATURED ARTICLE ============ -->
+    <section class="featured" data-dom-id="featured-section">
+      <!-- rendered by JS -->
+    </section>
+
+    <!-- ============ HISTORY STRIP ============ -->
+    <section class="block">
+      <h2 class="section-title">近 7 天打卡</h2>
+      <div class="history-strip" data-dom-id="history-strip"></div>
+    </section>
+
+    <!-- ============ ARTICLE LIST ============ -->
+    <section class="block">
+      <h2 class="section-title">跟读素材</h2>
+      <div class="article-list" data-dom-id="article-list"></div>
+    </section>
+
+  </div>
+
+  <!-- ============ READER OVERLAY ============ -->
+  <div class="reader-overlay" id="reader-overlay" data-dom-id="reader-overlay">
+    <header class="reader-header">
+      <button class="reader-back" data-dom-id="reader-back" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="reader-title-wrap">
+        <div class="reader-title" id="reader-title"></div>
+      </div>
+      <span class="source-chip" id="reader-source-chip"></span>
+    </header>
+    <div class="reader-body" id="reader-body"></div>
+    <div class="reader-actionbar">
+      <button class="btn-add5" data-dom-id="reader-add5">+5分钟</button>
+      <button class="btn-primary" data-dom-id="reader-mark-done">标记完成</button>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" data-dom-id="toast"></div>
+
+  <!-- ============ BOTTOM NAV (5-tab) ============ -->
+  <nav data-mobile-nav="global" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md h-[60px] bg-[var(--twelve-card,#FFFFFF)] border-t border-[var(--twelve-border,#E0E8E3)] z-50">
+    <div class="w-full max-w-md mx-auto grid grid-cols-5 h-full">
+      <a data-nav-key="home" data-dom-id="nav-home" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/workbench.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">工作台</span>
+      </a>
+      <a data-nav-key="readaloud" data-dom-id="nav-readaloud" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-primary-500,#15A05C)] font-semibold no-underline" data-active href="../pages/readaloud.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">跟读</span>
+      </a>
+      <a data-nav-key="reading" data-dom-id="nav-reading" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/reading.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">阅读</span>
+      </a>
+      <a data-nav-key="excerpt" data-dom-id="nav-excerpt" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/excerpt.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">摘抄</span>
+      </a>
+      <a data-nav-key="news" data-dom-id="nav-news" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/news.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">动态</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="../assets/store.js?v=14"></script>
+  <script src="../assets/checkin-tracker.js" data-checkin-module="readaloud"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    /* ---------- DOM refs ---------- */
+    var featuredEl = document.querySelector('[data-dom-id="featured-section"]');
+    var listEl = document.querySelector('[data-dom-id="article-list"]');
+    var historyEl = document.querySelector('[data-dom-id="history-strip"]');
+    var refreshBtn = document.querySelector('[data-dom-id="btn-refresh-readaloud"]');
+    var refreshLabel = document.querySelector('[data-dom-id="refresh-label"]');
+    var readerOverlay = document.getElementById("reader-overlay");
+    var readerTitle = document.getElementById("reader-title");
+    var readerSourceChip = document.getElementById("reader-source-chip");
+    var readerBody = document.getElementById("reader-body");
+    var readerBack = document.querySelector('[data-dom-id="reader-back"]');
+    var readerAdd5 = document.querySelector('[data-dom-id="reader-add5"]');
+    var readerMarkDone = document.querySelector('[data-dom-id="reader-mark-done"]');
+    var toastEl = document.getElementById("toast");
+
+    /* ---------- State ---------- */
+    var currentArticle = null; // article currently open in reader
+
+    /* ---------- Helpers ---------- */
+    function escapeHtml(s) {
+      if (s == null) return "";
+      return String(s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function previewText(content, n) {
+      n = n || 80;
+      var text = (content || "").replace(/\n+/g, " ").trim();
+      if (text.length > n) return text.slice(0, n) + "...";
+      return text || "（暂无正文）";
+    }
+    function sourceChipHtml(source) {
+      var label = source || "夜读";
+      return '<span class="source-chip">' + escapeHtml(label) + '</span>';
+    }
+    function findArticle(id) {
+      var data = TwelveStore.load();
+      return (data.readAloudArticles || []).filter(function (a) { return a.id === id; })[0] || null;
+    }
+    /* Today's featured article: the article referenced by today's readAloud record;
+       fall back to the first article in the list. */
+    function getFeaturedArticle(data) {
+      var today = TwelveStore.todayStr();
+      var todayRec = (data.readAloud || []).filter(function (r) { return r.date === today; })[0];
+      if (todayRec && todayRec.articleId) {
+        var a = (data.readAloudArticles || []).filter(function (x) { return x.id === todayRec.articleId; })[0];
+        if (a) return a;
+      }
+      return (data.readAloudArticles || [])[0] || null;
+    }
+    /* Find today's readAloud record for a given article; may be undefined. */
+    function getTodayRecord(data, articleId) {
+      var today = TwelveStore.todayStr();
+      return (data.readAloud || []).filter(function (r) {
+        return r.date === today && r.articleId === articleId;
+      })[0];
+    }
+
+    /* ---------- Render: featured article ---------- */
+    function renderFeatured() {
+      var data = TwelveStore.load();
+      var article = getFeaturedArticle(data);
+
+      if (!article) {
+        featuredEl.innerHTML =
+          '<div class="ra-card"><div class="empty-state">暂无跟读素材，点击右上角刷新试试</div></div>';
+        return;
+      }
+
+      var rec = getTodayRecord(data, article.id) || { minutes: 0, done: false };
+      var minutes = rec.minutes || 0;
+      var done = !!rec.done;
+
+      featuredEl.innerHTML =
+        '<div class="ra-card featured">' +
+          '<div>' + sourceChipHtml(article.source) + '</div>' +
+          '<div class="featured-title">' + escapeHtml(article.title) + '</div>' +
+          '<p class="featured-preview">' + escapeHtml(previewText(article.content, 80)) + '</p>' +
+          '<button class="btn-primary" data-dom-id="btn-start-readaloud" data-id="' + escapeHtml(article.id) + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-14 9V3z"/></svg>' +
+            '开始跟读' +
+          '</button>' +
+          '<div class="checkin-row">' +
+            '<div class="checkin-text">今日已跟读 <b data-dom-id="featured-minutes">' + minutes + '</b> 分钟</div>' +
+            '<div class="checkin-actions">' +
+              '<button class="btn-add5" data-dom-id="featured-add5" data-id="' + escapeHtml(article.id) + '">+5分钟</button>' +
+              '<label class="done-check">' +
+                '<span>完成</span>' +
+                '<span class="done-box' + (done ? " checked" : "") + '" data-dom-id="featured-done" data-id="' + escapeHtml(article.id) + '" role="checkbox" aria-checked="' + done + '"></span>' +
+              '</label>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      // bind start reading
+      var startBtn = featuredEl.querySelector('[data-dom-id="btn-start-readaloud"]');
+      if (startBtn) {
+        startBtn.addEventListener("click", function () { openReader(startBtn.getAttribute("data-id")); });
+      }
+      // bind +5分钟
+      var add5Btn = featuredEl.querySelector('[data-dom-id="featured-add5"]');
+      if (add5Btn) {
+        add5Btn.addEventListener("click", function () { addMinutes(add5Btn.getAttribute("data-id"), 5); });
+      }
+      // bind 完成 toggle
+      var doneBox = featuredEl.querySelector('[data-dom-id="featured-done"]');
+      if (doneBox) {
+        doneBox.addEventListener("click", function () { toggleDone(doneBox.getAttribute("data-id")); });
+      }
+    }
+
+    /* ---------- Render: article list ---------- */
+    function renderList() {
+      var data = TwelveStore.load();
+      var articles = data.readAloudArticles || [];
+      listEl.innerHTML = "";
+      if (!articles.length) {
+        listEl.innerHTML = '<div class="empty-state">暂无跟读素材</div>';
+        return;
+      }
+      articles.forEach(function (a) {
+        var card = document.createElement("div");
+        card.className = "ra-card";
+        card.setAttribute("data-id", a.id);
+
+        // 列表只显示标题和摘要，不展示全文
+        var summary = previewText(a.content, 80);
+
+        card.innerHTML =
+          '<div class="list-card-row">' +
+            '<div class="list-card-main">' +
+              '<div class="list-card-title">' + escapeHtml(a.title) + '</div>' +
+              '<div class="list-card-summary">' + escapeHtml(summary) + '</div>' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                sourceChipHtml(a.source) +
+                '<span class="list-card-date">' + escapeHtml(TwelveStore.fmtDate(a.fetchedAt || Date.now())) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<svg style="width:18px;height:18px;color:var(--twelve-neutral-400);flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>' +
+          '</div>';
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("[data-link-stop]")) return;
+          openReader(a.id);
+        });
+        listEl.appendChild(card);
+      });
+    }
+
+    /* ---------- Render: history strip ---------- */
+    function renderHistory() {
+      var data = TwelveStore.load();
+      var records = (data.readAloud || []).filter(function (r) { return r.done; });
+      // sort by date desc, take last 7
+      records.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+      records = records.slice(0, 7);
+      historyEl.innerHTML = "";
+      if (!records.length) {
+        historyEl.innerHTML = '<div class="history-empty">暂无打卡记录，完成今日跟读后这里会显示</div>';
+        return;
+      }
+      var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      records.forEach(function (r) {
+        // find article title for richer chip
+        var art = (data.readAloudArticles || []).filter(function (a) { return a.id === r.articleId; })[0];
+        var dateLabel = r.date ? r.date.slice(5).replace("-", "月") + "日" : "";
+        var chip = document.createElement("div");
+        chip.className = "history-chip";
+        chip.innerHTML = escapeHtml(dateLabel + " " + (r.minutes || 0) + "分钟") + checkSvg;
+        chip.title = art ? art.title : "";
+        historyEl.appendChild(chip);
+      });
+    }
+
+    /* ---------- Check-in mutations ---------- */
+    function addMinutes(articleId, delta) {
+      TwelveStore.autosave(function (data) {
+        data.readAloud = data.readAloud || [];
+        var today = TwelveStore.todayStr();
+        var rec = data.readAloud.filter(function (r) {
+          return r.date === today && r.articleId === articleId;
+        })[0];
+        if (!rec) {
+          rec = { id: TwelveStore.uid("ra"), date: today, articleId: articleId, done: false, minutes: 0 };
+          data.readAloud.unshift(rec);
+        }
+        rec.minutes = (rec.minutes || 0) + delta;
+      });
+      showToast("已记录 +" + delta + " 分钟");
+      renderAll();
+    }
+    function toggleDone(articleId) {
+      TwelveStore.autosave(function (data) {
+        data.readAloud = data.readAloud || [];
+        var today = TwelveStore.todayStr();
+        var rec = data.readAloud.filter(function (r) {
+          return r.date === today && r.articleId === articleId;
+        })[0];
+        if (!rec) {
+          rec = { id: TwelveStore.uid("ra"), date: today, articleId: articleId, done: false, minutes: 0 };
+          data.readAloud.unshift(rec);
+        }
+        rec.done = !rec.done;
+        // if marking done and no minutes yet, give a sensible default
+        if (rec.done && !rec.minutes) rec.minutes = rec.minutes || 0;
+      });
+      var fresh = TwelveStore.load();
+      var rec = getTodayRecord(fresh, articleId);
+      showToast(rec && rec.done ? "已标记完成" : "已取消完成");
+      renderAll();
+    }
+
+    /* ---------- Reader overlay ---------- */
+    function openReader(id) {
+      var article = findArticle(id);
+      if (!article) return;
+      currentArticle = article;
+      readerTitle.textContent = article.title;
+      readerSourceChip.textContent = article.source || "夜读";
+
+      readerBody.innerHTML = "";
+      var paragraphs = (article.content || "").split(/\n{2,}/).filter(function (p) { return p.trim().length > 0; });
+      // also handle single-newline splits
+      if (paragraphs.length <= 1) {
+        paragraphs = (article.content || "").split(/\n+/).filter(function (p) { return p.trim().length > 0; });
+      }
+      if (!paragraphs.length) paragraphs = ["（暂无正文）"];
+      paragraphs.forEach(function (text) {
+        var p = document.createElement("p");
+        p.textContent = text.trim();
+        readerBody.appendChild(p);
+      });
+
+      // 查看原文 link
+      if (article.link) {
+        var link = document.createElement("a");
+        link.className = "reader-source-link";
+        link.href = article.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "查看原文";
+        readerBody.appendChild(link);
+      }
+
+      readerOverlay.classList.add("open");
+      readerOverlay.scrollTop = 0;
+      updateReaderActionbarState();
+    }
+    function closeReader() {
+      readerOverlay.classList.remove("open");
+      currentArticle = null;
+    }
+    function updateReaderActionbarState() {
+      if (!currentArticle) return;
+      var data = TwelveStore.load();
+      var rec = getTodayRecord(data, currentArticle.id);
+      var done = !!(rec && rec.done);
+      readerMarkDone.textContent = done ? "已标记完成" : "标记完成";
+      readerMarkDone.style.background = done ? "var(--twelve-muted)" : "var(--twelve-primary-500)";
+      readerMarkDone.style.color = done ? "var(--twelve-foreground)" : "#fff";
+    }
+    readerBack.addEventListener("click", closeReader);
+    readerAdd5.addEventListener("click", function () {
+      if (!currentArticle) return;
+      addMinutes(currentArticle.id, 5);
+      updateReaderActionbarState();
+    });
+    readerMarkDone.addEventListener("click", function () {
+      if (!currentArticle) return;
+      toggleDone(currentArticle.id);
+      updateReaderActionbarState();
+    });
+
+    /* ---------- Refresh ---------- */
+    refreshBtn.addEventListener("click", function () {
+      var original = refreshLabel.textContent;
+      refreshLabel.textContent = "刷新中...";
+      refreshBtn.disabled = true;
+      TwelveStore.fetchFromBackend()
+        .then(function () { renderAll(); })
+        .catch(function () {})
+        .then(function () {
+          refreshLabel.textContent = original;
+          refreshBtn.disabled = false;
+          showToast("已刷新");
+        });
+    });
+
+    /* ---------- Toast ---------- */
+    var toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1600);
+    }
+
+    /* ---------- Global data change ---------- */
+    window.addEventListener("twelve:data-change", function () {
+      renderAll();
+      if (readerOverlay.classList.contains("open")) updateReaderActionbarState();
+    });
+
+    /* ---------- ESC to close reader ---------- */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && readerOverlay.classList.contains("open")) {
+        closeReader();
+      }
+    });
+
+    /* ---------- Render all + init ---------- */
+    function renderAll() {
+      renderFeatured();
+      renderList();
+      renderHistory();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      renderAll();
+      // try pulling fresh data from local backend, then re-render
+      TwelveStore.fetchFromBackend()
+        .then(function () { renderAll(); })
+        .catch(function () {});
+    });
+  })();
+  </script>
+
+    <style>
+    /* ============================================================
+       十二 · 每日跟读 — static CSS
+       Inline token fallback mirrors brand tokens so the page renders
+       even if colors_and_type.css is absent; the <link> above still
+       satisfies the project contract.
+       ============================================================ */
+    :root,
+    .light {
+      --twelve-primary-50: #ECFBF3; --twelve-primary-100: #D2F5E0;
+      --twelve-primary-200: #A9EBC4; --twelve-primary-300: #6FDAA0;
+      --twelve-primary-400: #38C57D; --twelve-primary-500: #15A05C;
+      --twelve-primary-600: #0E8A4E; --twelve-primary-700: #0B6E3F;
+      --twelve-primary-800: #0A5733; --twelve-primary-900: #08472B;
+      --twelve-neutral-0: #FFFFFF; --twelve-neutral-50: #F7FAF8;
+      --twelve-neutral-100: #EFF4F1; --twelve-neutral-200: #E0E8E3;
+      --twelve-neutral-300: #CAD6CF; --twelve-neutral-400: #A3B4AA;
+      --twelve-neutral-500: #7A8C82; --twelve-neutral-600: #5A6B61;
+      --twelve-neutral-700: #44524A; --twelve-neutral-800: #2F3A34;
+      --twelve-neutral-900: #1E2622;
+      --twelve-background: var(--twelve-neutral-50);
+      --twelve-foreground: var(--twelve-neutral-900);
+      --twelve-card: #FFFFFF;
+      --twelve-primary: var(--twelve-primary-500);
+      --twelve-muted: var(--twelve-neutral-100);
+      --twelve-muted-foreground: var(--twelve-neutral-500);
+      --twelve-border: var(--twelve-neutral-200);
+      --twelve-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 80px;
+      background: var(--twelve-background, #F7FAF8);
+      color: var(--twelve-foreground);
+      font-family: var(--twelve-font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ---------- Top bar ---------- */
+    .top-bar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px 12px;
+      background: var(--twelve-card);
+      border-bottom: 1px solid var(--twelve-border);
+    }
+    .top-titles { min-width: 0; }
+    .top-title { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--twelve-foreground); line-height: 1.1; }
+    .top-sub { font-size: 12.5px; color: var(--twelve-muted-foreground); margin-top: 3px; }
+    .refresh-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--twelve-border);
+      background: transparent;
+      color: var(--twelve-foreground);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .refresh-btn:active { transform: scale(0.96); }
+    .refresh-btn svg { width: 15px; height: 15px; }
+
+    /* ---------- Page content ---------- */
+    .page { padding: 14px 16px 4px; }
+
+    /* ---------- Section title ---------- */
+    .section-title { font-size: 15px; font-weight: 700; color: var(--twelve-foreground); margin: 0 0 10px; }
+
+    /* ---------- Cards ---------- */
+    .ra-card {
+      background: var(--twelve-card);
+      border: 1px solid var(--twelve-border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.18s, border-color 0.15s;
+    }
+    .ra-card:active { transform: scale(0.985); }
+
+    /* ---------- Featured (today) article ---------- */
+    .featured { margin-bottom: 20px; }
+    .featured-title {
+      font-size: 19px; font-weight: 700; line-height: 1.35;
+      color: var(--twelve-foreground);
+      margin: 10px 0 8px;
+      letter-spacing: -0.005em;
+    }
+    .featured-preview {
+      font-size: 14px; line-height: 1.65;
+      color: var(--twelve-neutral-600);
+      margin: 0 0 14px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--twelve-primary-500);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary svg { width: 16px; height: 16px; }
+
+    /* ---------- Check-in row ---------- */
+    .checkin-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--twelve-border);
+    }
+    .checkin-text { font-size: 13.5px; color: var(--twelve-foreground); }
+    .checkin-text b { color: var(--twelve-primary-600); font-weight: 700; }
+    .checkin-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-add5 {
+      background: var(--twelve-primary-50);
+      color: var(--twelve-primary-700);
+      border: 1px solid var(--twelve-primary-100);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-add5:active { transform: scale(0.96); }
+    .done-check {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--twelve-foreground);
+      cursor: pointer; user-select: none;
+    }
+    .done-box {
+      width: 20px; height: 20px; border-radius: 6px;
+      border: 1.5px solid var(--twelve-neutral-300);
+      background: var(--twelve-card);
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .done-box.checked {
+      background: var(--twelve-primary-500);
+      border-color: var(--twelve-primary-500);
+    }
+    .done-box.checked::after {
+      content: "";
+      width: 6px; height: 10px;
+      border: solid #fff; border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -1px);
+    }
+
+    /* ---------- Source tag chip ---------- */
+    .source-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--twelve-primary-50);
+      color: var(--twelve-primary-700);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ---------- Article list ---------- */
+    .article-list { display: flex; flex-direction: column; gap: 10px; }
+    .list-card-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px;
+    }
+    .list-card-main { flex: 1; min-width: 0; }
+    .list-card-title {
+      font-size: 14.5px; font-weight: 600; color: var(--twelve-foreground);
+      line-height: 1.4; margin: 0 0 6px;
+      overflow: hidden; text-overflow: ellipsis;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .list-card-summary {
+      font-size: 13px;
+      color: var(--twelve-muted-foreground);
+      line-height: 1.55;
+      margin: 0 0 8px;
+      overflow: hidden; text-overflow: ellipsis;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .list-card-date { font-size: 12px; color: var(--twelve-muted-foreground); }
+
+    /* ---------- Full content in list cards (kept for any future use) ---------- */
+    .ra-fullcontent {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--twelve-neutral-700, #44524A);
+      margin-top: 12px;
+    }
+    .ra-fullcontent p {
+      margin-bottom: 10px;
+      text-indent: 2em;
+    }
+    .ra-fullcontent p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- History strip ---------- */
+    .history-strip {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 2px 0 4px;
+      margin: 0 -16px 4px;
+      padding-left: 16px; padding-right: 16px;
+      scrollbar-width: none;
+    }
+    .history-strip::-webkit-scrollbar { display: none; }
+    .history-chip {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px;
+      border-radius: 9999px;
+      background: var(--twelve-primary-50);
+      color: var(--twelve-primary-700);
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--twelve-primary-100);
+      white-space: nowrap;
+    }
+    .history-chip svg { width: 13px; height: 13px; }
+    .history-empty { font-size: 12.5px; color: var(--twelve-muted-foreground); padding: 4px 0; }
+
+    /* ---------- Reader overlay ---------- */
+    .reader-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--twelve-card);
+      max-width: 430px;
+      left: 50%; transform: translateX(-50%);
+      overflow-y: auto;
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .reader-overlay.open { display: block; }
+    .reader-header {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      background: var(--twelve-card);
+      border-bottom: 1px solid var(--twelve-border);
+    }
+    .reader-back {
+      width: 32px; height: 32px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: none; background: transparent;
+      color: var(--twelve-foreground);
+      cursor: pointer; border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .reader-back:active { background: var(--twelve-muted); }
+    .reader-back svg { width: 22px; height: 22px; }
+    .reader-title-wrap { flex: 1; min-width: 0; }
+    .reader-title {
+      font-size: 15.5px; font-weight: 700;
+      color: var(--twelve-foreground);
+      margin: 0; line-height: 1.3;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .reader-body {
+      padding: 24px 20px 110px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--twelve-foreground);
+    }
+    .reader-body p {
+      margin: 0 0 18px;
+      text-indent: 2em;
+    }
+    .reader-body p:last-child { margin-bottom: 12px; }
+    .reader-source-link {
+      display: block;
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--twelve-primary-600);
+      text-decoration: none;
+      padding: 8px 12px;
+      border: 1px solid var(--twelve-border);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .reader-source-link:active { background: var(--twelve-muted); }
+
+    /* ---------- Card link button (查看原文) ---------- */
+    .ra-link-btn {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--twelve-primary-600);
+      text-decoration: none;
+      padding: 5px 10px;
+      border: 1px solid var(--twelve-primary-100);
+      border-radius: 6px;
+      background: var(--twelve-primary-50);
+    }
+    .ra-link-btn:active { background: var(--twelve-primary-100); }
+
+    /* ---------- Reader bottom action bar ---------- */
+    .reader-actionbar {
+      position: sticky; bottom: 0;
+      display: flex; gap: 10px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: var(--twelve-card);
+      border-top: 1px solid var(--twelve-border);
+    }
+    .reader-actionbar .btn-primary { flex: 1; padding: 11px 0; }
+    .reader-actionbar .btn-add5 { flex: 1; padding: 11px 0; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed; bottom: 92px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--twelve-neutral-900);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      z-index: 200;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, -4px); }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--twelve-muted-foreground);
+      font-size: 13.5px;
+    }
+    .block + .block { margin-top: 20px; }
+  </style>
+</body>
+</html>

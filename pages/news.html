@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十二 · 每日动态</title>
+    <style id="theme-vars">
+/* ============================================================
+   十二 · 个人工作台 — Brand Design Tokens
+   Fresh leaf-green primary, restrained radius, clean sans-serif.
+   Light + Dark dual mode. Single brand hue only.
+   ============================================================ */
+
+/* ---------- Light Mode (default) ---------- */
+:root,
+.light {
+  /* Brand primary scale (leaf green) */
+  --twelve-primary-50: #ECFBF3;
+  --twelve-primary-100: #D2F5E0;
+  --twelve-primary-200: #A9EBC4;
+  --twelve-primary-300: #6FDAA0;
+  --twelve-primary-400: #38C57D;
+  --twelve-primary-500: #15A05C; /* primary */
+  --twelve-primary-600: #0E8A4E;
+  --twelve-primary-700: #0B6E3F;
+  --twelve-primary-800: #0A5733;
+  --twelve-primary-900: #08472B;
+
+  /* Neutral scale (warm gray-green) */
+  --twelve-neutral-0: #FFFFFF;
+  --twelve-neutral-50: #F7FAF8;
+  --twelve-neutral-100: #EFF4F1;
+  --twelve-neutral-200: #E0E8E3;
+  --twelve-neutral-300: #CAD6CF;
+  --twelve-neutral-400: #A3B4AA;
+  --twelve-neutral-500: #7A8C82;
+  --twelve-neutral-600: #5A6B61;
+  --twelve-neutral-700: #44524A;
+  --twelve-neutral-800: #2F3A34;
+  --twelve-neutral-900: #1E2622;
+
+  /* Semantic state colors */
+  --state-success: #15A05C;
+  --state-warning: #D98C00;
+  --state-error: #D63B3B;
+  --state-info: #2E86C1;
+
+  /* Surface semantics */
+  --twelve-background: var(--twelve-neutral-50);
+  --twelve-foreground: var(--twelve-neutral-900);
+  --twelve-card: #FFFFFF;
+  --twelve-card-foreground: var(--twelve-neutral-900);
+  --twelve-popover: #FFFFFF;
+  --twelve-popover-foreground: var(--twelve-neutral-900);
+  --twelve-primary: var(--twelve-primary-500);
+  --twelve-primary-foreground: #FFFFFF;
+  --twelve-muted: var(--twelve-neutral-100);
+  --twelve-muted-foreground: var(--twelve-neutral-500);
+  --twelve-border: var(--twelve-neutral-200);
+  --twelve-input: var(--twelve-neutral-200);
+  --twelve-ring: var(--twelve-primary-500);
+
+  /* Radius (restrained) */
+  --twelve-radius-small: 4px;
+  --twelve-radius-medium: 8px;
+  --twelve-radius-large: 12px;
+  --twelve-radius-full: 9999px;
+
+  /* Typography */
+  --twelve-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --twelve-font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+/* ---------- Dark Mode ---------- */
+.dark {
+  --twelve-primary-50: #0A2A1B;
+  --twelve-primary-100: #0E3A26;
+  --twelve-primary-200: #155034;
+  --twelve-primary-300: #1E6B46;
+  --twelve-primary-400: #2A8A5C;
+  --twelve-primary-500: #38C57D;
+  --twelve-primary-600: #4FD592;
+  --twelve-primary-700: #6FE0A8;
+  --twelve-primary-800: #95E9C0;
+  --twelve-primary-900: #C0F2DA;
+
+  --twelve-neutral-0: #0E1311;
+  --twelve-neutral-50: #161D1A;
+  --twelve-neutral-100: #1E2723;
+  --twelve-neutral-200: #2A3631;
+  --twelve-neutral-300: #3C4A43;
+  --twelve-neutral-400: #5A6B61;
+  --twelve-neutral-500: #7A8C82;
+  --twelve-neutral-600: #A3B4AA;
+  --twelve-neutral-700: #CAD6CF;
+  --twelve-neutral-800: #E0E8E3;
+  --twelve-neutral-900: #F7FAF8;
+
+  --state-success: #38C57D;
+  --state-warning: #E8A830;
+  --state-error: #EC5B5B;
+  --state-info: #4FA3D8;
+
+  --twelve-background: var(--twelve-neutral-50);
+  --twelve-foreground: var(--twelve-neutral-900);
+  --twelve-card: var(--twelve-neutral-100);
+  --twelve-card-foreground: var(--twelve-neutral-900);
+  --twelve-popover: var(--twelve-neutral-100);
+  --twelve-popover-foreground: var(--twelve-neutral-900);
+  --twelve-primary: var(--twelve-primary-500);
+  --twelve-primary-foreground: #0E1311;
+  --twelve-muted: var(--twelve-neutral-200);
+  --twelve-muted-foreground: var(--twelve-neutral-500);
+  --twelve-border: var(--twelve-neutral-200);
+  --twelve-input: var(--twelve-neutral-200);
+  --twelve-ring: var(--twelve-primary-500);
+}
+
+/* ---------- Base typography ---------- */
+body {
+  font-family: var(--twelve-font-sans);
+  background-color: var(--twelve-background);
+  color: var(--twelve-foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.twelve-display {
+  font-family: var(--twelve-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.twelve-body {
+  font-family: var(--twelve-font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--twelve-background);
+    --color-foreground: var(--twelve-foreground);
+    --color-card: var(--twelve-card);
+    --color-card-foreground: var(--twelve-card-foreground);
+    --color-popover: var(--twelve-popover);
+    --color-popover-foreground: var(--twelve-popover-foreground);
+    --color-primary: var(--twelve-primary);
+    --color-primary-foreground: var(--twelve-primary-foreground);
+    --color-muted: var(--twelve-muted);
+    --color-muted-foreground: var(--twelve-muted-foreground);
+    --color-border: var(--twelve-border);
+    --color-input: var(--twelve-input);
+    --color-ring: var(--twelve-ring);
+    --radius-sm: var(--twelve-radius-small);
+    --radius-md: var(--twelve-radius-medium);
+    --radius-lg: var(--twelve-radius-large);
+  }
+  @layer base {
+    body { background: var(--twelve-background); color: var(--twelve-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--twelve-background); }
+      .text-background { color: var(--twelve-background); }
+      .border-background { border-color: var(--twelve-background); }
+      .ring-background { --tw-ring-color: var(--twelve-background); }
+      .bg-foreground { background-color: var(--twelve-foreground); }
+      .text-foreground { color: var(--twelve-foreground); }
+      .border-foreground { border-color: var(--twelve-foreground); }
+      .ring-foreground { --tw-ring-color: var(--twelve-foreground); }
+      .bg-card { background-color: var(--twelve-card); }
+      .text-card { color: var(--twelve-card); }
+      .border-card { border-color: var(--twelve-card); }
+      .ring-card { --tw-ring-color: var(--twelve-card); }
+      .bg-card-foreground { background-color: var(--twelve-card-foreground); }
+      .text-card-foreground { color: var(--twelve-card-foreground); }
+      .border-card-foreground { border-color: var(--twelve-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--twelve-card-foreground); }
+      .bg-popover { background-color: var(--twelve-popover); }
+      .text-popover { color: var(--twelve-popover); }
+      .border-popover { border-color: var(--twelve-popover); }
+      .ring-popover { --tw-ring-color: var(--twelve-popover); }
+      .bg-popover-foreground { background-color: var(--twelve-popover-foreground); }
+      .text-popover-foreground { color: var(--twelve-popover-foreground); }
+      .border-popover-foreground { border-color: var(--twelve-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--twelve-popover-foreground); }
+      .bg-primary { background-color: var(--twelve-primary); }
+      .text-primary { color: var(--twelve-primary); }
+      .border-primary { border-color: var(--twelve-primary); }
+      .ring-primary { --tw-ring-color: var(--twelve-primary); }
+      .bg-primary-foreground { background-color: var(--twelve-primary-foreground); }
+      .text-primary-foreground { color: var(--twelve-primary-foreground); }
+      .border-primary-foreground { border-color: var(--twelve-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--twelve-primary-foreground); }
+      .bg-muted { background-color: var(--twelve-muted); }
+      .text-muted { color: var(--twelve-muted); }
+      .border-muted { border-color: var(--twelve-muted); }
+      .ring-muted { --tw-ring-color: var(--twelve-muted); }
+      .bg-muted-foreground { background-color: var(--twelve-muted-foreground); }
+      .text-muted-foreground { color: var(--twelve-muted-foreground); }
+      .border-muted-foreground { border-color: var(--twelve-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--twelve-muted-foreground); }
+      .bg-border { background-color: var(--twelve-border); }
+      .text-border { color: var(--twelve-border); }
+      .border-border { border-color: var(--twelve-border); }
+      .ring-border { --tw-ring-color: var(--twelve-border); }
+      .bg-input { background-color: var(--twelve-input); }
+      .text-input { color: var(--twelve-input); }
+      .border-input { border-color: var(--twelve-input); }
+      .ring-input { --tw-ring-color: var(--twelve-input); }
+      .bg-ring { background-color: var(--twelve-ring); }
+      .text-ring { color: var(--twelve-ring); }
+      .border-ring { border-color: var(--twelve-ring); }
+      .ring-ring { --tw-ring-color: var(--twelve-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="title-block">
+        <div class="page-title">每日动态</div>
+        <div class="page-subtitle">热点时事</div>
+      </div>
+      <button class="refresh-btn" data-dom-id="btn-refresh-news" aria-label="刷新">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></svg>
+        <span data-dom-id="refresh-label-news">刷新</span>
+      </button>
+    </div>
+
+    <!-- Segmented tabs -->
+    <div class="segmented">
+      <div class="seg-tab active" data-tab="news" data-dom-id="tab-news">热点时事</div>
+      <div class="seg-tab" data-tab="commentary" data-dom-id="tab-commentary">网评文章</div>
+    </div>
+
+    <!-- Search bar (visible in all tabs) -->
+    <div class="search-row" id="search-row">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="输入关键词搜索相关文章..." />
+        <button class="search-clear" id="search-clear" aria-label="清除">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <button class="search-btn" id="search-btn">搜索</button>
+    </div>
+
+    <!-- Search results info -->
+    <div class="search-info" id="search-info" style="display:none;">
+      <span id="search-info-text"></span>
+      <button class="search-back-btn" id="search-back-btn">返回列表</button>
+    </div>
+
+    <!-- News list -->
+    <div id="news-list" class="news-list"></div>
+
+    <!-- Commentary list -->
+    <div id="commentary-list" class="news-list" style="display:none;"></div>
+
+    <!-- Empty state -->
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+      <div class="empty-title">暂无动态</div>
+      <div class="empty-sub">点击右上角刷新获取最新内容</div>
+    </div>
+  </div>
+
+  <!-- Reader Overlay -->
+  <div class="reader-overlay" id="reader-overlay">
+    <div class="reader-header">
+      <button class="reader-back" id="reader-back" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="reader-title-wrap">
+        <div class="reader-title" id="reader-title"></div>
+        <span class="reader-source-chip" id="reader-source-chip"></span>
+      </div>
+    </div>
+    <div class="reader-body" id="reader-body"></div>
+    <div class="reader-actionbar">
+      <button class="excerpt-btn" id="reader-excerpt-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+        <span>摘抄</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Highlight Toolbar -->
+  <div class="highlight-toolbar" id="highlight-toolbar">
+    <button class="excerpt-btn" id="highlight-excerpt-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+      <span>摘抄</span>
+    </button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Bottom nav -->
+  <nav data-mobile-nav="global" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md h-[60px] bg-[var(--twelve-card,#FFFFFF)] border-t border-[var(--twelve-border,#E0E8E3)] z-50">
+    <div class="w-full max-w-md mx-auto grid grid-cols-5 h-full">
+      <a data-nav-key="home" data-dom-id="nav-home" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/workbench.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">工作台</span>
+      </a>
+      <a data-nav-key="readaloud" data-dom-id="nav-readaloud" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/readaloud.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">跟读</span>
+      </a>
+      <a data-nav-key="reading" data-dom-id="nav-reading" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/reading.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">阅读</span>
+      </a>
+      <a data-nav-key="excerpt" data-dom-id="nav-excerpt" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-neutral-400,#A3B4AA)] no-underline" href="../pages/excerpt.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">摘抄</span>
+      </a>
+      <a data-nav-key="news" data-dom-id="nav-news" class="min-w-0 flex flex-col items-center justify-center gap-1 px-1 h-full text-[var(--twelve-primary-500,#15A05C)] font-semibold no-underline" data-active href="../pages/news.html">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+        <span class="text-[11px] leading-none whitespace-nowrap truncate">动态</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="../assets/store.js?v=14"></script>
+  <script src="../assets/checkin-tracker.js" data-checkin-module="articles,hotspots"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ---------- DOM refs ---------- */
+      var newsListEl = document.getElementById("news-list");
+      var commentaryListEl = document.getElementById("commentary-list");
+      var emptyEl = document.getElementById("empty-state");
+      var refreshBtn = document.querySelector('[data-dom-id="btn-refresh-news"]');
+      var refreshLabel = document.querySelector('[data-dom-id="refresh-label-news"]');
+      var toastEl = document.getElementById("toast");
+
+      /* ---------- Search DOM refs ---------- */
+      var searchInput = document.getElementById("search-input");
+      var searchBtn = document.getElementById("search-btn");
+      var searchClear = document.getElementById("search-clear");
+      var searchInfo = document.getElementById("search-info");
+      var searchInfoText = document.getElementById("search-info-text");
+      var searchBackBtn = document.getElementById("search-back-btn");
+
+      /* ---------- State ---------- */
+      var currentTab = "news";
+      var searchMode = false;
+      var searchResults = [];
+      var searchKeyword = "";
+
+      /* ---------- Relative time ---------- */
+      function relativeTime(ts) {
+        var diff = Date.now() - ts;
+        var sec = Math.floor(diff / 1000);
+        if (sec < 60) return "刚刚";
+        var min = Math.floor(sec / 60);
+        if (min < 60) return min + "分钟前";
+        var hr = Math.floor(sec / 3600);
+        if (hr < 24) return hr + "小时前";
+        var day = Math.floor(sec / 86400);
+        if (day < 7) return day + "天前";
+        return TwelveStore.fmtDate(ts);
+      }
+
+      /* ---------- Escape HTML ---------- */
+      function escapeHtml(s) {
+        if (s == null) return "";
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ---------- Toast ---------- */
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 1800);
+      }
+
+      /* ---------- Search logic ---------- */
+      function getSearchType() {
+        if (currentTab === "commentary") return "commentary";
+        return "news";
+      }
+
+      function doSearch(keyword) {
+        if (!keyword || !keyword.trim()) return;
+        keyword = keyword.trim();
+        searchKeyword = keyword;
+        searchMode = true;
+        searchBtn.disabled = true;
+        searchBtn.textContent = "搜索中...";
+        showToast("正在从各来源搜索 \"" + keyword + "\"");
+
+        var type = getSearchType();
+        var url = "/api/search?keyword=" + encodeURIComponent(keyword) + "&type=" + type;
+
+        fetch(url)
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (json) {
+            searchResults = (json && json.data && json.data.results) || [];
+            searchInfoText.textContent = "搜索 \"" + keyword + "\" — 找到 " + searchResults.length + " 条结果";
+            searchInfo.style.display = "flex";
+            render();
+          })
+          .catch(function () {
+            searchResults = [];
+            searchInfoText.textContent = "搜索失败，请稍后重试";
+            searchInfo.style.display = "flex";
+            render();
+          })
+          .then(function () {
+            searchBtn.disabled = false;
+            searchBtn.textContent = "搜索";
+          });
+      }
+
+      function exitSearch() {
+        searchMode = false;
+        searchResults = [];
+        searchKeyword = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        searchInfo.style.display = "none";
+        render();
+      }
+
+      function renderSearchResults() {
+        // 隐藏普通列表
+        newsListEl.style.display = "none";
+        commentaryListEl.style.display = "none";
+
+        if (!searchResults.length) {
+          emptyEl.style.display = "flex";
+          return;
+        }
+        emptyEl.style.display = "none";
+
+        // 搜索结果统一用 commentary-card 样式渲染
+        var html = searchResults.map(function (a) {
+          var chipHtml = '<span class="source-chip">' + escapeHtml(a.sourceLabel || a.author || "搜索结果") + '</span>';
+          var summary = "";
+          if (a.content) {
+            var firstPara = a.content.split(/\n\n/)[0] || "";
+            summary = firstPara.replace(/\s+/g, " ").trim();
+            if (summary.length > 100) summary = summary.substring(0, 100) + "...";
+          }
+          var linkHtml = (a.link && String(a.link).trim()) ?
+            '<a class="card-link-btn" href="' + escapeHtml(a.link) + '" target="_blank" rel="noopener noreferrer" data-link-stop>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>查看原文</a>' : '';
+          return '' +
+            '<div class="commentary-card" data-id="' + escapeHtml(a.id) + '" data-type="commentary">' +
+              '<div class="commentary-title-row">' +
+                '<div class="commentary-title">' + escapeHtml(a.title) + '</div>' +
+              '</div>' +
+              chipHtml +
+              '<div class="meta-row">' +
+                '<span>' + escapeHtml(a.sourceLabel || a.author || "搜索结果") + '</span>' +
+                '<span class="meta-dot"></span>' +
+                '<span>' + relativeTime(a.fetchedAt || Date.now()) + '</span>' +
+              '</div>' +
+              '<div class="news-summary">' + escapeHtml(summary) + '</div>' +
+              linkHtml +
+            '</div>';
+        }).join("");
+
+        commentaryListEl.innerHTML = html;
+        commentaryListEl.style.display = "flex";
+      }
+
+      /* ---------- Tab switching ---------- */
+      document.querySelectorAll(".seg-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".seg-tab").forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          currentTab = tab.getAttribute("data-tab");
+          render();
+        });
+      });
+
+      /* ---------- Render ---------- */
+      function render() {
+        var data = TwelveStore.load();
+
+        // 搜索模式：渲染搜索结果，不显示普通列表
+        if (searchMode) {
+          renderSearchResults();
+          return;
+        }
+
+        if (currentTab === "news") {
+          /* 热点时事 — 实时新闻 */
+          newsListEl.style.display = "flex";
+          commentaryListEl.style.display = "none";
+
+          var news = (data.news || []).slice().sort(function (a, b) {
+            return b.time - a.time;
+          });
+
+          if (!news.length) {
+            newsListEl.innerHTML = "";
+            emptyEl.style.display = "flex";
+            return;
+          }
+          emptyEl.style.display = "none";
+
+          var html = news.map(function (n) {
+            /* 摘要限制100字 */
+            var summary = n.summary || "";
+            if (summary.length > 100) summary = summary.substring(0, 100) + "...";
+
+            var linkHtml = (n.link && String(n.link).trim()) ?
+              '<a class="card-link-btn" href="' + escapeHtml(n.link) + '" target="_blank" rel="noopener noreferrer" data-link-stop>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>查看原文</a>' : '';
+
+            return '' +
+              '<div class="news-card" data-id="' + escapeHtml(n.id) + '" data-type="news">' +
+                '<div class="news-title">' + escapeHtml(n.title) + '</div>' +
+                '<div class="news-summary">' + escapeHtml(summary) + '</div>' +
+                '<div class="meta-row">' +
+                  '<span>' + escapeHtml(n.source || "网络") + '</span>' +
+                  '<span class="meta-dot"></span>' +
+                  '<span>' + relativeTime(n.time) + '</span>' +
+                '</div>' +
+                linkHtml +
+              '</div>';
+          }).join("");
+
+          newsListEl.innerHTML = html;
+        } else {
+          /* Commentary tab */
+          newsListEl.style.display = "none";
+          commentaryListEl.style.display = "flex";
+
+          var articles = (data.commentaryArticles || []).slice().sort(function (a, b) {
+            return (b.fetchedAt || 0) - (a.fetchedAt || 0);
+          });
+
+          if (!articles.length) {
+            commentaryListEl.innerHTML = "";
+            emptyEl.style.display = "flex";
+            return;
+          }
+          emptyEl.style.display = "none";
+
+          var cHtml = articles.map(function (a) {
+            var chipHtml = '<span class="source-chip">' + escapeHtml(a.sourceLabel || "评论") + '</span>';
+
+            /* 摘要：取正文前100字 */
+            var summary = "";
+            if (a.content) {
+              var firstPara = a.content.split(/\n\n/)[0] || "";
+              summary = firstPara.replace(/\s+/g, " ").trim();
+              if (summary.length > 100) summary = summary.substring(0, 100) + "...";
+            }
+
+            var linkHtml = (a.link && String(a.link).trim()) ?
+              '<a class="card-link-btn" href="' + escapeHtml(a.link) + '" target="_blank" rel="noopener noreferrer" data-link-stop>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>查看原文</a>' : '';
+
+            return '' +
+              '<div class="commentary-card" data-id="' + escapeHtml(a.id) + '" data-type="commentary">' +
+                '<div class="commentary-title-row">' +
+                  '<div class="commentary-title">' + escapeHtml(a.title) + '</div>' +
+                '</div>' +
+                chipHtml +
+                '<div class="meta-row">' +
+                  '<span>' + escapeHtml(a.author || "佚名") + '</span>' +
+                  '<span class="meta-dot"></span>' +
+                  '<span>' + relativeTime(a.fetchedAt || Date.now()) + '</span>' +
+                '</div>' +
+                '<div class="news-summary">' + escapeHtml(summary) + '</div>' +
+                linkHtml +
+              '</div>';
+          }).join("");
+
+          commentaryListEl.innerHTML = cHtml;
+        }
+      }
+
+      /* ---------- Reader State ---------- */
+      var readerOverlay = document.getElementById("reader-overlay");
+      var readerTitleEl = document.getElementById("reader-title");
+      var readerSourceChipEl = document.getElementById("reader-source-chip");
+      var readerBodyEl = document.getElementById("reader-body");
+      var readerBackBtn = document.getElementById("reader-back");
+      var highlightToolbar = document.getElementById("highlight-toolbar");
+      var highlightExcerptBtn = document.getElementById("highlight-excerpt-btn");
+      var readerExcerptBtn = document.getElementById("reader-excerpt-btn");
+
+      var currentArticle = null;
+      var currentArticleType = null; // "news" or "commentary"
+
+      /* ---------- Open Reader ---------- */
+      function openReader(article, type) {
+        currentArticle = article;
+        currentArticleType = type;
+
+        readerTitleEl.textContent = article.title || "";
+
+        if (type === "news") {
+          readerSourceChipEl.textContent = article.source || "网络";
+          readerSourceChipEl.style.display = "inline-block";
+        } else {
+          readerSourceChipEl.textContent = article.sourceLabel || article.author || "评论";
+          readerSourceChipEl.style.display = "inline-block";
+        }
+
+        var content = article.content || "";
+        var rawParagraphs = content.split(/\n\n+/);
+        if (rawParagraphs.length <= 1) {
+          rawParagraphs = content.split(/\n+/);
+        }
+        var bodyHtml = rawParagraphs.map(function (p) {
+          var trimmed = p.trim();
+          if (!trimmed) return "";
+          return '<p class="highlightable">' + escapeHtml(trimmed) + '</p>';
+        }).join("");
+
+        if (article.link && String(article.link).trim()) {
+          bodyHtml += '<div class="reader-link-wrap"><a class="link-btn" href="' + escapeHtml(article.link) + '" target="_blank" rel="noopener noreferrer">查看原文</a></div>';
+        }
+
+        readerBodyEl.innerHTML = bodyHtml;
+        readerOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        readerBodyEl.scrollTop = 0;
+      }
+
+      /* ---------- Close Reader ---------- */
+      function closeReader() {
+        readerOverlay.classList.remove("open");
+        document.body.style.overflow = "";
+        currentArticle = null;
+        currentArticleType = null;
+        highlightToolbar.classList.remove("show");
+      }
+
+      readerBackBtn.addEventListener("click", closeReader);
+
+      /* ---------- Card click -> open reader ---------- */
+      function handleCardClick(e) {
+        if (e.target.closest("[data-link-stop]")) return; // let link open normally
+
+        var card = e.target.closest(".news-card, .commentary-card");
+        if (!card) return;
+        var id = card.getAttribute("data-id");
+        var type = card.getAttribute("data-type") || "news";
+
+        var data = TwelveStore.load();
+        var article = null;
+        if (type === "news") {
+          article = (data.news || []).find(function (n) { return n.id === id; });
+        } else {
+          article = (data.commentaryArticles || []).find(function (a) { return a.id === id; });
+        }
+        // 搜索模式下，从搜索结果中查找
+        if (!article && searchMode) {
+          article = searchResults.find(function (a) { return a.id === id; });
+        }
+        if (article) {
+          openReader(article, type);
+        }
+      }
+
+      newsListEl.addEventListener("click", handleCardClick);
+      commentaryListEl.addEventListener("click", handleCardClick);
+
+      /* ---------- Link click -> open original URL ---------- */
+      /* Ensures links work even in iframe/webview where target="_blank" may be blocked */
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest(".card-link-btn, .link-btn");
+        if (!link) return;
+        var href = link.getAttribute("href");
+        if (!href) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var win = window.open(href, "_blank", "noopener,noreferrer");
+        if (!win) {
+          /* Popup blocked — fall back to same-tab navigation */
+          window.location.href = href;
+        }
+      }, true);
+
+      /* ---------- Excerpt Save ---------- */
+      function saveExcerpt(text) {
+        if (!text || !text.trim()) return;
+        var sourceTitle = currentArticle ? currentArticle.title : "未知来源";
+        TwelveStore.autosave(function (data) {
+          if (!data.excerpts) data.excerpts = [];
+          data.excerpts.unshift({
+            id: "exc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            board: "article",
+            source: sourceTitle,
+            quote: text.trim(),
+            date: Date.now()
+          });
+        });
+        showToast("已收录到摘抄");
+      }
+
+      /* ---------- Highlight Toolbar (text selection) ---------- */
+      var selectedSpan = null;
+      var toolbarMode = null; // "selection" or "paragraph"
+
+      function getSelectionText() {
+        var sel = window.getSelection();
+        if (sel && sel.toString().trim()) return sel.toString().trim();
+        return "";
+      }
+
+      function positionToolbar(rect) {
+        highlightToolbar.style.top = (rect.top - 8) + "px";
+        highlightToolbar.style.left = (rect.left + rect.width / 2) + "px";
+        highlightToolbar.classList.add("show");
+      }
+
+      function showToolbarFromSelection() {
+        var sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0) return;
+        var range = sel.getRangeAt(0);
+        var rect = range.getBoundingClientRect();
+        if (rect.width < 1) return;
+        toolbarMode = "selection";
+        selectedSpan = { text: sel.toString().trim(), range: range };
+        positionToolbar(rect);
+      }
+
+      function showToolbarFromParagraph(pEl) {
+        var rect = pEl.getBoundingClientRect();
+        toolbarMode = "paragraph";
+        selectedSpan = { text: pEl.textContent.trim(), el: pEl };
+        positionToolbar(rect);
+      }
+
+      function hideToolbar() {
+        highlightToolbar.classList.remove("show");
+        selectedSpan = null;
+        toolbarMode = null;
+      }
+
+      /* mouseup / touchend on reader body */
+      readerBodyEl.addEventListener("mouseup", function (e) {
+        setTimeout(function () {
+          var text = getSelectionText();
+          if (text) {
+            showToolbarFromSelection();
+          } else {
+            hideToolbar();
+          }
+        }, 10);
+      });
+
+      readerBodyEl.addEventListener("touchend", function (e) {
+        setTimeout(function () {
+          var text = getSelectionText();
+          if (text) {
+            showToolbarFromSelection();
+          } else {
+            hideToolbar();
+          }
+        }, 300);
+      });
+
+      /* tap paragraph to select whole paragraph */
+      readerBodyEl.addEventListener("click", function (e) {
+        var p = e.target.closest("p.highlightable");
+        if (!p) { hideToolbar(); return; }
+        var sel = window.getSelection();
+        if (sel && sel.toString().trim().length > 0) {
+          /* user already made a text selection, don't override */
+          return;
+        }
+        showToolbarFromParagraph(p);
+      });
+
+      /* Highlight excerpt button click */
+      highlightExcerptBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (!selectedSpan) return;
+
+        if (toolbarMode === "selection" && selectedSpan.range) {
+          try {
+            var range = selectedSpan.range;
+            var mark = document.createElement("mark");
+            mark.className = "highlighted";
+            range.surroundContents(mark);
+          } catch (ex) {
+            /* if selection spans multiple nodes, highlight the parent paragraph */
+          }
+          saveExcerpt(selectedSpan.text);
+        } else if (toolbarMode === "paragraph" && selectedSpan.el) {
+          selectedSpan.el.classList.add("selected");
+          saveExcerpt(selectedSpan.text);
+        }
+
+        window.getSelection().removeAllRanges();
+        hideToolbar();
+      });
+
+      /* Bottom actionbar excerpt button: save selected text only */
+      readerExcerptBtn.addEventListener("click", function () {
+        var selText = "";
+        var sel = window.getSelection();
+        if (sel) selText = sel.toString().trim();
+        if (selText) {
+          saveExcerpt(selText);
+        } else {
+          showToast("请先选中要摘抄的文字");
+        }
+      });
+
+      /* Hide toolbar on tap outside */
+      document.addEventListener("mousedown", function (e) {
+        if (!highlightToolbar.contains(e.target) && !readerBodyEl.contains(e.target)) {
+          hideToolbar();
+        }
+      });
+
+      /* ---------- Search event listeners ---------- */
+      searchBtn.addEventListener("click", function () {
+        doSearch(searchInput.value);
+      });
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          doSearch(searchInput.value);
+        }
+      });
+      searchInput.addEventListener("input", function () {
+        if (searchInput.value) {
+          searchClear.classList.add("visible");
+        } else {
+          searchClear.classList.remove("visible");
+        }
+      });
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        searchInput.focus();
+      });
+      searchBackBtn.addEventListener("click", exitSearch);
+
+      /* ---------- Refresh ---------- */
+      refreshBtn.addEventListener("click", function () {
+        var original = refreshLabel.textContent;
+        refreshLabel.textContent = "刷新中...";
+        refreshBtn.disabled = true;
+        TwelveStore.fetchFromBackend()
+          .then(function () { render(); })
+          .catch(function () {})
+          .then(function () {
+            refreshLabel.textContent = original;
+            refreshBtn.disabled = false;
+            showToast("已刷新");
+          });
+      });
+
+      /* ---------- Data change listener ---------- */
+      window.addEventListener("twelve:data-change", function () {
+        render();
+      });
+
+      /* ---------- Initial render ---------- */
+      render();
+      try { TwelveStore.fetchFromBackend().then(function() { render(); }); } catch(e) {}
+
+      /* ---------- Update relative times periodically ---------- */
+      setInterval(render, 60000);
+    })();
+  </script>
+
+    <style>
+    /* ---------- Base layout ---------- */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      max-width: 430px;
+      margin: 0 auto;
+      padding-bottom: 80px;
+      min-height: 100vh;
+      background-color: var(--twelve-background, #F7FAF8);
+      color: var(--twelve-foreground);
+      font-family: var(--twelve-font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page-wrap {
+      padding: 16px 16px 0 16px;
+    }
+
+    /* ---------- Top bar ---------- */
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 8px 0 12px 0;
+    }
+    .top-bar .title-block { display: flex; flex-direction: column; gap: 2px; }
+    .top-bar .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--twelve-foreground);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .top-bar .page-subtitle {
+      font-size: 13px;
+      color: var(--twelve-muted-foreground);
+      font-weight: 400;
+    }
+
+    /* ---------- Refresh button ---------- */
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--twelve-border);
+      background: transparent;
+      color: var(--twelve-foreground);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+    .refresh-btn:active { transform: scale(0.96); }
+    .refresh-btn svg { width: 15px; height: 15px; }
+    .refresh-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ---------- Segmented tabs ---------- */
+    .segmented {
+      display: flex;
+      background: var(--twelve-muted);
+      border-radius: 8px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+    .seg-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 14px;
+      color: var(--twelve-muted-foreground);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .seg-tab.active {
+      background: var(--twelve-card);
+      color: var(--twelve-primary-500);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* ---------- Search bar ---------- */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--twelve-radius-medium);
+      border: 1px solid var(--twelve-border);
+      background-color: var(--twelve-card);
+      transition: border-color 0.15s ease;
+    }
+    .search-box:focus-within {
+      border-color: var(--twelve-primary-500);
+    }
+    .search-icon {
+      width: 16px;
+      height: 16px;
+      color: var(--twelve-muted-foreground);
+      flex-shrink: 0;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--twelve-foreground);
+      font-family: inherit;
+    }
+    .search-box input::placeholder {
+      color: var(--twelve-muted-foreground);
+    }
+    .search-clear {
+      display: none;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 2px;
+      color: var(--twelve-muted-foreground);
+      flex-shrink: 0;
+    }
+    .search-clear svg { width: 14px; height: 14px; }
+    .search-clear.visible { display: flex; }
+    .search-btn {
+      padding: 8px 18px;
+      border-radius: var(--twelve-radius-medium);
+      border: none;
+      background-color: var(--twelve-primary-500);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
+    }
+    .search-btn:active { opacity: 0.8; }
+    .search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .search-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      border-radius: var(--twelve-radius-medium);
+      background-color: var(--twelve-primary-50);
+      font-size: 13px;
+      color: var(--twelve-primary-700);
+    }
+    .search-back-btn {
+      border: none;
+      background: none;
+      color: var(--twelve-primary-600);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+
+    /* ---------- News list ---------- */
+    .news-list { display: flex; flex-direction: column; }
+
+    /* ---------- News card ---------- */
+    .news-card,
+    .commentary-card {
+      background-color: var(--twelve-card);
+      border: 1px solid var(--twelve-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .news-title,
+    .commentary-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--twelve-foreground);
+      cursor: pointer;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .commentary-title-row {
+      margin-bottom: 8px;
+    }
+    .news-summary {
+      font-size: 13px;
+      color: var(--twelve-muted-foreground);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .news-fullcontent {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--twelve-neutral-700, #44524A);
+      margin-top: 12px;
+    }
+    .news-fullcontent p {
+      margin-bottom: 10px;
+      text-indent: 2em;
+    }
+    .news-fullcontent p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ---------- Source chip (commentary) ---------- */
+    .source-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--twelve-primary-50);
+      color: var(--twelve-primary-700);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ---------- Meta row ---------- */
+    .meta-row {
+      font-size: 12px;
+      color: var(--twelve-neutral-400);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background-color: var(--twelve-neutral-400);
+      display: inline-block;
+    }
+
+    /* ---------- Expand hint ---------- */
+    .expand-hint {
+      font-size: 12px;
+      color: var(--twelve-primary-500);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .expand-hint svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+    .news-card.expanded .expand-hint svg,
+    .commentary-card.expanded .expand-hint svg { transform: rotate(180deg); }
+
+    /* ---------- Expanded content ---------- */
+    .news-content {
+      font-size: 14px;
+      color: var(--twelve-foreground);
+      line-height: 1.75;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--twelve-border);
+      display: none;
+    }
+    .news-card.expanded .news-content,
+    .commentary-card.expanded .news-content { display: block; }
+    .news-content p { margin: 0 0 12px 0; }
+    .news-content p:last-child { margin-bottom: 0; }
+
+    /* ---------- Link button ---------- */
+    .link-btn {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--twelve-primary-500);
+      border: 1px solid var(--twelve-primary-500);
+      border-radius: 6px;
+      padding: 4px 12px;
+      margin-top: 8px;
+      text-decoration: none;
+    }
+    .card-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--twelve-primary-600, #0E8A4E);
+      border: 1px solid var(--twelve-primary-200, #A9EBC4);
+      border-radius: 6px;
+      padding: 4px 10px;
+      margin-top: 10px;
+      text-decoration: none;
+      background: var(--twelve-primary-50, #ECFBF3);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .card-link-btn:active {
+      background: var(--twelve-primary-100, #D2F5E0);
+      transform: scale(0.97);
+    }
+    .card-link-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Empty state ---------- */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      color: var(--twelve-muted-foreground);
+      text-align: center;
+    }
+    .empty-state svg { width: 48px; height: 48px; opacity: 0.5; margin-bottom: 12px; }
+    .empty-state .empty-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .empty-state .empty-sub { font-size: 13px; }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--twelve-neutral-900);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, -4px);
+    }
+
+    /* ---------- Reader Overlay ---------- */
+    .reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      max-width: 430px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--twelve-background);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .reader-overlay.open {
+      display: flex;
+    }
+
+    .reader-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--twelve-border);
+      background: var(--twelve-card);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .reader-back {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--twelve-foreground);
+      cursor: pointer;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .reader-back:active {
+      background: var(--twelve-muted);
+    }
+    .reader-back svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .reader-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .reader-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--twelve-foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+
+    .reader-source-chip {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: var(--twelve-primary-50);
+      color: var(--twelve-primary-700);
+      font-weight: 500;
+      line-height: 1.5;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .reader-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 16px 80px 16px;
+    }
+
+    .reader-body p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--twelve-foreground);
+      margin: 0 0 16px 0;
+      text-indent: 2em;
+    }
+    .reader-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reader-link-wrap {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--twelve-border);
+      text-align: center;
+    }
+
+    .reader-actionbar {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 12px 16px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--twelve-card);
+      border-top: 1px solid var(--twelve-border);
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    /* ---------- Highlightable paragraphs ---------- */
+    .highlightable {
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.15s;
+      padding: 4px 2px;
+    }
+
+    .highlightable.selected {
+      background-color: var(--twelve-primary-100, #D2F5E0);
+    }
+
+    /* ---------- Highlighted text ---------- */
+    mark.highlighted,
+    .highlighted {
+      background-color: var(--twelve-primary-200, #A9EBC4);
+      color: inherit;
+      padding: 1px 2px;
+      border-radius: 3px;
+    }
+
+    /* ---------- Highlight Toolbar ---------- */
+    .highlight-toolbar {
+      position: fixed;
+      z-index: 200;
+      transform: translate(-50%, -100%);
+      display: none;
+      padding: 6px;
+      background: var(--twelve-card, #FFFFFF);
+      border: 1px solid var(--twelve-border, #E0E8E3);
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+    .highlight-toolbar.show {
+      display: block;
+    }
+
+    .excerpt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--twelve-primary-500);
+      background: transparent;
+      color: var(--twelve-primary-500);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .excerpt-btn:active {
+      background: var(--twelve-primary-500);
+      color: #fff;
+    }
+    .excerpt-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+  </style>
+</body>
+</html>

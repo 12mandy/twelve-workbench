@@ -1,0 +1,25 @@
+<!--
+  十二 · 个人工作台 — Shared bottom navigation partial
+  Include via: fetch not needed; each page inlines this nav with the correct active key.
+  This file documents the canonical structure. Pages copy the relevant <nav> block.
+-->
+<nav data-mobile-nav="global" class="mobile-nav">
+  <div class="nav-inner">
+    <a data-nav-key="home" data-dom-id="nav-home" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span class="nav-label">工作台</span>
+    </a>
+    <a data-nav-key="reading" data-dom-id="nav-reading" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+      <span class="nav-label">阅读</span>
+    </a>
+    <a data-nav-key="excerpt" data-dom-id="nav-excerpt" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16l7-3z"/></svg>
+      <span class="nav-label">摘抄</span>
+    </a>
+    <a data-nav-key="news" data-dom-id="nav-news" class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v16H6a2 2 0 0 1-2-2z"/><path d="M18 8h2v10a2 2 0 0 1-2 2"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>
+      <span class="nav-label">动态</span>
+    </a>
+  </div>
+</nav>
